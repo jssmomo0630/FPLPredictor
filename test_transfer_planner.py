@@ -5,12 +5,14 @@ import unittest
 import json
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 import pandas as pd
 
 from plan_transfers import (
     _allocate_chip_schedule,
     _chip_week_values,
+    _planned_week_value,
     _wildcard_reachability,
     advise_chips,
     chip_period_for_gameweek,
@@ -165,6 +167,72 @@ class TransferPlannerTests(unittest.TestCase):
     def test_chip_period_changes_at_gameweek_20(self):
         self.assertEqual(chip_period_for_gameweek(19)["number"], 1)
         self.assertEqual(chip_period_for_gameweek(20)["number"], 2)
+
+    def test_expiring_chips_compete_without_a_fictitious_saving_value(self):
+        rows = []
+        starting = {1, 2, 3, 4, 7, 8, 9, 10, 13, 14, 15}
+        bench_order = {5: 1, 6: 2, 11: 3}
+        for gameweek in range(16, 20):
+            for element in range(1, 16):
+                position = (
+                    1 if element in {1, 12} else
+                    2 if element <= 6 else
+                    3 if element <= 11 else 4
+                )
+                rows.append({
+                    "gameweek": gameweek, "element": element,
+                    "player_name": f"Player {element}",
+                    "element_type": position, "team_id": element,
+                    "price": 50,
+                    "expected_points": 5.0 if element in starting else 2.0,
+                    "role": "starting_xi" if element in starting else (
+                        "bench_gk" if element == 12 else "bench"
+                    ),
+                    "bench_order": bench_order.get(element, 4 if element == 12 else 0),
+                    "is_captain": element == 13,
+                    "is_vice_captain": element == 14,
+                })
+        plan_rows = pd.DataFrame(rows)
+        report = {"weeks": [
+            {"gameweek": gameweek, "bank_after": 0, "hit_cost": 0}
+            for gameweek in range(16, 20)
+        ]}
+        free_hit_gains = {16: 3.9, 17: 2.9, 18: 3.0, 19: -1.0}
+
+        def free_hit_result(frame, budget, time_limit):
+            gameweek = int(frame["gameweek"].iloc[0])
+            return frame, {
+                "objective": _planned_week_value(frame) + free_hit_gains[gameweek],
+                "solver_status": "FEASIBLE",
+            }
+
+        with mock.patch("plan_transfers._optimise_points_frame", side_effect=free_hit_result):
+            advice = advise_chips(
+                plan_rows, plan_rows, report,
+                available_chips={"free_hit", "triple_captain", "bench_boost"},
+                period_start_gameweek=1, period_end_gameweek=19,
+            )
+            short_advice = advise_chips(
+                plan_rows[plan_rows["gameweek"].le(17)],
+                plan_rows[plan_rows["gameweek"].le(17)],
+                report,
+                available_chips={"free_hit"},
+                period_start_gameweek=1, period_end_gameweek=19,
+            )
+
+        self.assertTrue(advice["expiry_aware_reserves"])
+        self.assertEqual({row["chip"] for row in advice["tentative_schedule"]}, {
+            "free_hit", "triple_captain", "bench_boost",
+        })
+        self.assertEqual(len({row["gameweek"] for row in advice["tentative_schedule"]}), 3)
+        self.assertTrue(all(row["reserve_value"] == 0 for row in advice["tentative_schedule"]))
+        self.assertEqual(advice["best_by_chip"]["free_hit"]["solver_status"], "FEASIBLE")
+        self.assertEqual(next(
+            row["gross_gain"] for row in advice["options"]
+            if row["chip"] == "free_hit" and row["gameweek"] == 19
+        ), 0)
+        self.assertFalse(short_advice["expiry_aware_reserves"])
+        self.assertEqual(short_advice["tentative_schedule"], [])
 
     def test_used_chips_are_scoped_to_the_active_half(self):
         payload = {

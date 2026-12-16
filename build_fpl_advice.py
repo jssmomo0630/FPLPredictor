@@ -133,6 +133,19 @@ def build_advice(
                 "tentative_schedule": chip_advice.get("tentative_schedule", []),
                 "unscheduled_chips": chip_advice.get("unscheduled_chips", []),
                 "chip_period": chip_advice.get("chip_period"),
+                "expiry_aware_reserves": chip_advice.get("expiry_aware_reserves", False),
+                "solver_diagnostics": {
+                    "transfer_plan": plan.get("solver_status"),
+                    "chip_baseline": plan.get("chip_baseline_solver_status"),
+                    "free_hit": [
+                        {
+                            "gameweek": row.get("gameweek"),
+                            "solver_status": row.get("solver_status"),
+                        }
+                        for row in chip_advice.get("options", [])
+                        if row.get("chip") == "free_hit"
+                    ],
+                },
                 "method_note": chip_advice.get("method_note"),
             },
             "opponent_conflicts": week.get("opponent_conflicts", []),
