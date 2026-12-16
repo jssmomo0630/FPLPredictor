@@ -38,6 +38,10 @@ def sample_inputs():
         "opponent_conflict_penalty": 0.15,
         "chip_advice": {
             "recommendation": "Save all chips",
+            "expiry_aware_reserves": True,
+            "options": [
+                {"chip": "free_hit", "gameweek": 4, "solver_status": "FEASIBLE"},
+            ],
             "recommended": None,
             "next_planned": {
                 "chip": "triple_captain", "gameweek": 7, "net_gain": 8.0,
@@ -84,6 +88,11 @@ class AdviceTests(unittest.TestCase):
             advice["recommendation"]["chip_advice"]["next_planned"]["gameweek"],
             7,
         )
+        diagnostics = advice["recommendation"]["chip_advice"]["solver_diagnostics"]
+        self.assertEqual(diagnostics["free_hit"], [
+            {"gameweek": 4, "solver_status": "FEASIBLE"},
+        ])
+        self.assertTrue(advice["recommendation"]["chip_advice"]["expiry_aware_reserves"])
         self.assertIn("inferred from public history", advice["assumptions"]["free_transfer_warning"])
         self.assertEqual(len(advice["recommendation"]["starting_xi"]), 11)
         self.assertEqual(advice["recommendation"]["opponent_conflict_penalty_points"], 0.15)

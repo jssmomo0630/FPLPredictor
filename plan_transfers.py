@@ -407,11 +407,14 @@ def advise_chips(
             )
             _, ideal = _optimise_points_frame(pool, budget, time_limit)
             free_hit_ideal_values[gameweek] = float(ideal["objective"])
-            gross = ideal["objective"] - baseline_values[gameweek]
+            # Keeping the existing squad is always a legal Free Hit choice.
+            # A time-limited counterfactual must not report a negative gain.
+            gross = max(0.0, ideal["objective"] - baseline_values[gameweek])
             options.append({
                 "chip": "free_hit",
                 "gameweek": gameweek,
                 "gross_gain": gross,
+                "solver_status": ideal.get("solver_status"),
             })
 
     if "wildcard" in available:
@@ -443,7 +446,7 @@ def advise_chips(
         budget = int(week_rows["price"].sum()) + int(
             wildcard_week_reports[gameweek]["bank_after"]
         )
-        wildcard_squad, _ = _optimise_points_frame(
+        wildcard_squad, wildcard_result = _optimise_points_frame(
             aggregate, budget, time_limit
         )
         wildcard_ids = set(wildcard_squad["element"].astype(int))
@@ -490,6 +493,7 @@ def advise_chips(
         option = {
             "chip": "wildcard",
             "gameweek": gameweek,
+            "solver_status": wildcard_result.get("solver_status"),
             "target_squad": [
                 {
                     "element": int(row["element"]),
@@ -542,7 +546,14 @@ def advise_chips(
             * decorated["forecast_confidence_weight"]
         )
         decorated["configured_reserve_value"] = reserves[decorated["chip"]]
-        if period_end_gameweek is None:
+        if (
+            reaches_expiry
+            and decorated["chip"] in {"free_hit", "triple_captain", "bench_boost"}
+        ):
+            # Future options already price waiting within this complete chip
+            # window; an unused chip has no value after the expiry deadline.
+            reserve_fraction = 0.0
+        elif period_end_gameweek is None:
             reserve_fraction = 1.0
         else:
             remaining_span = max(0, period_end_gameweek - min(gameweeks))
@@ -616,9 +627,10 @@ def advise_chips(
                         adjusted["chip"]
                     ]
                 elif adjusted["chip"] == "free_hit":
-                    adjusted["gross_gain"] = (
+                    adjusted["gross_gain"] = max(
+                        0.0,
                         free_hit_ideal_values[gameweek]
-                        - followup["planned_value"]
+                        - followup["planned_value"],
                     )
                 adjusted["baseline_context"] = (
                     f"post_wildcard_gw{wildcard_gameweek}"
@@ -693,6 +705,7 @@ def advise_chips(
             "forecast_reaches_expiry": reaches_expiry,
         },
         "uncertainty_discount": uncertainty_discount,
+        "expiry_aware_reserves": reaches_expiry,
         "stateful_wildcard_adjustment": True,
         "wildcard_guard": {
             "minimum_squad_changes": wildcard_min_squad_changes,
@@ -717,7 +730,9 @@ def advise_chips(
             "post-Wildcard squad. Wildcard is evaluated only for the current deadline "
             "over the normal five-Gameweek transfer horizon; future Wildcards are "
             "re-evaluated using fresh data. Distant gains are uncertainty-discounted. Future "
-            "option value decays gradually to zero at the chip-set expiry. A Wildcard "
+            "option value decays gradually to zero at the chip-set expiry, and is "
+            "removed for one-week chips when the forecast covers every remaining "
+            "Gameweek in that chip set. A Wildcard "
             "also requires a genuine squad overhaul and enough near-term gain to beat "
             "its option value; ordinary-transfer reachability is reported explicitly."
         ),

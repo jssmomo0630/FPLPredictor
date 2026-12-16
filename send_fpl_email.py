@@ -142,6 +142,25 @@ def _render_advice_email(
         f"{str(row.get('chip')).replace('_', ' ').title()} GW{row.get('gameweek')}"
         for row in chip_schedule
     ) or "No future chip slot currently clears the planning threshold"
+    diagnostics = chip_advice.get("solver_diagnostics") or {}
+    solver_parts = []
+    if diagnostics.get("transfer_plan"):
+        solver_parts.append(f"transfer plan {diagnostics['transfer_plan']}")
+    if diagnostics.get("chip_baseline"):
+        solver_parts.append(f"chip baseline {diagnostics['chip_baseline']}")
+    solver_parts.extend(
+        f"Free Hit GW{row['gameweek']} {row['solver_status']}"
+        for row in diagnostics.get("free_hit", [])
+        if row.get("gameweek") is not None and row.get("solver_status")
+    )
+    solver_text = "Solver checks: " + "; ".join(solver_parts) if solver_parts else ""
+    if any("FEASIBLE" in part for part in solver_parts):
+        solver_text += ". FEASIBLE is valid but not proven optimal."
+    expiry_note = (
+        "The forecast covers chip expiry; no beyond-expiry saving value is charged "
+        "for Free Hit, Triple Captain or Bench Boost."
+        if chip_advice.get("expiry_aware_reserves") else ""
+    )
     conflicts = recommendation.get("opponent_conflicts", [])
     flags = [
         player for player in status.get("squad", {}).get("players", [])
@@ -180,6 +199,8 @@ def _render_advice_email(
         *wildcard_lines,
         chip_period_text,
         f"Tentative chip schedule: {chip_schedule_text}",
+        expiry_note,
+        solver_text,
         "",
         "Opposing-player overlaps:",
         *conflict_lines,
@@ -234,6 +255,8 @@ def _render_advice_email(
     <p><strong>Chip advice:</strong> {escaped(chip_advice.get('recommendation') or 'No chip recommendation available')}<br>
        <strong>{escaped(chip_period_text)}</strong><br>
        Tentative schedule: {escaped(chip_schedule_text)}</p>
+    {f'<p>{escaped(expiry_note)}</p>' if expiry_note else ''}
+    {f'<p>{escaped(solver_text)}</p>' if solver_text else ''}
     {''.join(f'<p>{escaped(line)}</p>' for line in wildcard_lines)}
     <h2 style="font-size:18px">Opposing-player overlaps</h2><ul>{conflicts_html}</ul>
     <h2 style="font-size:18px">Availability flags</h2><ul>{flags_html}</ul>

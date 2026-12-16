@@ -70,6 +70,12 @@ class EmailRenderTests(unittest.TestCase):
                 "bench": [{"player_name": f"Bench {index}", "position": "DEF"} for index in range(1, 5)],
                 "chip_advice": {
                     "recommendation": "Save all chips",
+                    "expiry_aware_reserves": True,
+                    "solver_diagnostics": {
+                        "transfer_plan": "FEASIBLE",
+                        "chip_baseline": "FEASIBLE",
+                        "free_hit": [{"gameweek": 4, "solver_status": "FEASIBLE"}],
+                    },
                     "tentative_schedule": [
                         {"chip": "triple_captain", "gameweek": 7},
                     ],
@@ -89,6 +95,9 @@ class EmailRenderTests(unittest.TestCase):
         self.assertIn("Old → New", text_body)
         self.assertIn("expires at the GW19 deadline", text_body)
         self.assertIn("Triple Captain GW7", text_body)
+        self.assertIn("no beyond-expiry saving value", text_body)
+        self.assertIn("Free Hit GW4 FEASIBLE", text_body)
+        self.assertIn("FEASIBLE is valid but not proven optimal", html_body)
         self.assertIn("AI commentary", html_body)
         self.assertIn("Advisory only", html_body)
 

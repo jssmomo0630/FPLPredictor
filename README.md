@@ -73,6 +73,13 @@ planner improves real scores. Actions explicitly enables advisory runs.
 Plans are recalculated with fresh fixtures and availability. Predicted price
 changes are not modeled.
 
+When the chip forecast reaches the active set's expiry, the one-week chip
+schedule compares all remaining Gameweeks without charging an additional
+"save for later" value: an unused chip expires. Earlier rolling forecasts
+retain that value for opportunities beyond the modeled window. Free Hit
+counterfactuals record their own solver status; `FEASIBLE` is not a proof of
+optimality. Chips are never activated by the automation.
+
 Advice emails show per-gameweek projected points for the plan versus retaining
 the original 15 and reoptimizing lineups/captains, with gross gains, hit costs,
 and net gains. The undiscounted horizon total includes all future planned
