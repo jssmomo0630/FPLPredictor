@@ -1,0 +1,6503 @@
+{
+  "schema_version": 1,
+  "season": "2026-27",
+  "gameweek": 17,
+  "generated_at_utc": "2026-12-24T22:53:28.394140+00:00",
+  "deadline_time": "2026-12-26T11:00:00Z",
+  "forecast_sha256": "58f883bde8b5c99a6fd0611f37b22a8aadec830455fac604032b7e0c0e3b027c",
+  "point_column": "blended_points_next_gw",
+  "budget_millions": 100.0,
+  "cost_millions": 99.89999999999999,
+  "solver": {
+    "starting_xi_points": 56.542931712432434,
+    "captain_bonus": 6.586645492706232,
+    "vice_captain_fallback_value": 0.3089218655574457,
+    "bench_gk_expected_value": 0.27286268841202505,
+    "outfield_bench_expected_value": 2.9893813003603427,
+    "autosub_probability_mode": "player_nonappearance_risk_iterative",
+    "outfield_bench_use_probabilities_by_order": [
+      0.5194465345237987,
+      0.1672888883274647,
+      0.03825537105623811
+    ],
+    "bench_goalkeeper_use_probability": 0.07333592742339001,
+    "objective": 66.70074305946848,
+    "solver_status": "FEASIBLE",
+    "solver_objective_units": 673520,
+    "total_cost": 999,
+    "formation": "3-4-3",
+    "autosub_iterations": 4
+  },
+  "assumptions": {
+    "autosub_probability_mode": "player_nonappearance_risk_iterative",
+    "outfield_bench_use_probabilities_by_order": [
+      0.5194465345237987,
+      0.1672888883274647,
+      0.03825537105623811
+    ],
+    "bench_goalkeeper_use_probability": 0.07333592742339001,
+    "vice_captain_fallback_probability": 0.05,
+    "note": "Risk-driven autosub probabilities use selected starters' nonappearance probabilities; expected points already include player appearance risk."
+  },
+  "fixed_xi_expected_points": 63.12957720513867,
+  "squad": [
+    {
+      "element": 183,
+      "name": "Rudoni",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.1,
+      "expected_points": 4.210716034603339,
+      "points_per_million": 0.8256305950202627,
+      "appearance_probability": 0.6316761788773491,
+      "role": "bench",
+      "bench_order": 1,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 533,
+      "name": "Mukiele",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 5.3,
+      "expected_points": 3.981998597801647,
+      "points_per_million": 0.7513204901512542,
+      "appearance_probability": 0.9284558274414291,
+      "role": "bench",
+      "bench_order": 2,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 539,
+      "name": "O'Nien",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 3.9,
+      "expected_points": 3.554934269861423,
+      "points_per_million": 0.9115216076567751,
+      "appearance_probability": 0.7714545618967187,
+      "role": "bench",
+      "bench_order": 3,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 572,
+      "name": "Tzolakis",
+      "position": "GK",
+      "team": "HUL",
+      "price_millions": 4.7,
+      "expected_points": 3.7207232252850364,
+      "points_per_million": 0.7916432394223482,
+      "appearance_probability": 0.7976092286838677,
+      "role": "bench_gk",
+      "bench_order": 4,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 109,
+      "name": "Verbruggen",
+      "position": "GK",
+      "team": "BHA",
+      "price_millions": 5.0,
+      "expected_points": 3.907547591230724,
+      "points_per_million": 0.7815095182461448,
+      "appearance_probability": 0.92666407257661,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 127,
+      "name": "Gomez",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.1,
+      "expected_points": 4.84705819865991,
+      "points_per_million": 0.9504035683646884,
+      "appearance_probability": 0.8899258755931594,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 166,
+      "name": "N.Jackson",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 7.0,
+      "expected_points": 6.586645492706232,
+      "points_per_million": 0.9409493561008903,
+      "appearance_probability": 0.924749455894532,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": true,
+      "is_vice_captain": false
+    },
+    {
+      "element": 346,
+      "name": "Calvert-Lewin",
+      "position": "FWD",
+      "team": "LEE",
+      "price_millions": 6.5,
+      "expected_points": 5.236666212311544,
+      "points_per_million": 0.8056409557402375,
+      "appearance_probability": 0.9267608301464934,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 366,
+      "name": "Wirtz",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 8.1,
+      "expected_points": 5.143621351231013,
+      "points_per_million": 0.6350149816334584,
+      "appearance_probability": 0.9610451076287623,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 411,
+      "name": "Haaland",
+      "position": "FWD",
+      "team": "MCI",
+      "price_millions": 15.9,
+      "expected_points": 6.178437311148914,
+      "points_per_million": 0.3885809629653405,
+      "appearance_probability": 0.9995584875492265,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": true
+    },
+    {
+      "element": 426,
+      "name": "B.Fernandes",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 11.7,
+      "expected_points": 5.951378670686955,
+      "points_per_million": 0.5086648436484578,
+      "appearance_probability": 0.99313101229565,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 453,
+      "name": "Barnes",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 6.6,
+      "expected_points": 5.338936289577904,
+      "points_per_million": 0.808929740845137,
+      "appearance_probability": 0.928192297939727,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 504,
+      "name": "Vuskovic",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.6,
+      "expected_points": 4.848496666403327,
+      "points_per_million": 0.8658029761434514,
+      "appearance_probability": 0.9237657322494407,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 534,
+      "name": "Hume",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.1,
+      "expected_points": 4.229182498116099,
+      "points_per_million": 1.0315079263697804,
+      "appearance_probability": 0.9081529853847294,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    },
+    {
+      "element": 566,
+      "name": "Silva",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 5.3,
+      "expected_points": 4.274961430359815,
+      "points_per_million": 0.8065964962943046,
+      "appearance_probability": 0.811901429058366,
+      "role": "starting_xi",
+      "bench_order": 0,
+      "is_captain": false,
+      "is_vice_captain": false
+    }
+  ],
+  "players": [
+    {
+      "element": 166,
+      "name": "N.Jackson",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 7.0,
+      "expected_points": 6.586645492706232,
+      "points_per_million": 0.9409493561008903,
+      "appearance_probability": 0.924749455894532
+    },
+    {
+      "element": 411,
+      "name": "Haaland",
+      "position": "FWD",
+      "team": "MCI",
+      "price_millions": 15.9,
+      "expected_points": 6.178437311148914,
+      "points_per_million": 0.3885809629653405,
+      "appearance_probability": 0.9995584875492265
+    },
+    {
+      "element": 426,
+      "name": "B.Fernandes",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 11.7,
+      "expected_points": 5.951378670686955,
+      "points_per_million": 0.5086648436484578,
+      "appearance_probability": 0.99313101229565
+    },
+    {
+      "element": 453,
+      "name": "Barnes",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 6.6,
+      "expected_points": 5.338936289577904,
+      "points_per_million": 0.808929740845137,
+      "appearance_probability": 0.928192297939727
+    },
+    {
+      "element": 346,
+      "name": "Calvert-Lewin",
+      "position": "FWD",
+      "team": "LEE",
+      "price_millions": 6.5,
+      "expected_points": 5.236666212311544,
+      "points_per_million": 0.8056409557402375,
+      "appearance_probability": 0.9267608301464934
+    },
+    {
+      "element": 366,
+      "name": "Wirtz",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 8.1,
+      "expected_points": 5.143621351231013,
+      "points_per_million": 0.6350149816334584,
+      "appearance_probability": 0.9610451076287623
+    },
+    {
+      "element": 379,
+      "name": "Isak",
+      "position": "FWD",
+      "team": "LIV",
+      "price_millions": 9.2,
+      "expected_points": 5.021280908065744,
+      "points_per_million": 0.5457914030506245,
+      "appearance_probability": 0.9239413810806717
+    },
+    {
+      "element": 504,
+      "name": "Vuskovic",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.6,
+      "expected_points": 4.848496666403327,
+      "points_per_million": 0.8658029761434514,
+      "appearance_probability": 0.9237657322494407
+    },
+    {
+      "element": 127,
+      "name": "Gomez",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.1,
+      "expected_points": 4.84705819865991,
+      "points_per_million": 0.9504035683646884,
+      "appearance_probability": 0.8899258755931594
+    },
+    {
+      "element": 249,
+      "name": "Barry",
+      "position": "FWD",
+      "team": "EVE",
+      "price_millions": 5.7,
+      "expected_points": 4.813891454467436,
+      "points_per_million": 0.8445423604328834,
+      "appearance_probability": 0.8849614624969606
+    },
+    {
+      "element": 480,
+      "name": "Gibbs-White",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 8.0,
+      "expected_points": 4.7403245145535875,
+      "points_per_million": 0.5925405643191984,
+      "appearance_probability": 0.9824207043877562
+    },
+    {
+      "element": 124,
+      "name": "Gro\u00df",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 6.4,
+      "expected_points": 4.681894449144763,
+      "points_per_million": 0.7315460076788691,
+      "appearance_probability": 0.9492231953825614
+    },
+    {
+      "element": 40,
+      "name": "Rogers",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 8.0,
+      "expected_points": 4.542084409280731,
+      "points_per_million": 0.5677605511600914,
+      "appearance_probability": 0.9928624706588263
+    },
+    {
+      "element": 115,
+      "name": "De Cuyper",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.8,
+      "expected_points": 4.434585708493741,
+      "points_per_million": 0.7645837428437485,
+      "appearance_probability": 0.8639080034418799
+    },
+    {
+      "element": 167,
+      "name": "Delap",
+      "position": "FWD",
+      "team": "NFO",
+      "price_millions": 5.3,
+      "expected_points": 4.409093950694504,
+      "points_per_million": 0.831904518998963,
+      "appearance_probability": 0.7613520930688444
+    },
+    {
+      "element": 26,
+      "name": "Havertz",
+      "position": "FWD",
+      "team": "ARS",
+      "price_millions": 7.5,
+      "expected_points": 4.383417938274164,
+      "points_per_million": 0.5844557251032219,
+      "appearance_probability": 0.8421604716274081
+    },
+    {
+      "element": 481,
+      "name": "Anderson",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 6.2,
+      "expected_points": 4.366407200599889,
+      "points_per_million": 0.7042592259032079,
+      "appearance_probability": 0.9732299377536101
+    },
+    {
+      "element": 4,
+      "name": "Gabriel",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 8.3,
+      "expected_points": 4.349522190001168,
+      "points_per_million": 0.5240388180724298,
+      "appearance_probability": 0.9771978110315678
+    },
+    {
+      "element": 156,
+      "name": "Neto",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 6.6,
+      "expected_points": 4.309897952916816,
+      "points_per_million": 0.6530148413510327,
+      "appearance_probability": 0.9353945049767212
+    },
+    {
+      "element": 271,
+      "name": "Muniz",
+      "position": "FWD",
+      "team": "FUL",
+      "price_millions": 5.3,
+      "expected_points": 4.301617354293609,
+      "points_per_million": 0.8116259159044545,
+      "appearance_probability": 0.8034664915078308
+    },
+    {
+      "element": 566,
+      "name": "Silva",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 5.3,
+      "expected_points": 4.274961430359815,
+      "points_per_million": 0.8065964962943046,
+      "appearance_probability": 0.811901429058366
+    },
+    {
+      "element": 534,
+      "name": "Hume",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.1,
+      "expected_points": 4.229182498116099,
+      "points_per_million": 1.0315079263697804,
+      "appearance_probability": 0.9081529853847294
+    },
+    {
+      "element": 183,
+      "name": "Rudoni",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.1,
+      "expected_points": 4.210716034603339,
+      "points_per_million": 0.8256305950202627,
+      "appearance_probability": 0.6316761788773491
+    },
+    {
+      "element": 452,
+      "name": "Bruno G.",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 6.7,
+      "expected_points": 4.182306886670805,
+      "points_per_million": 0.6242249084583291,
+      "appearance_probability": 0.9615140680363151
+    },
+    {
+      "element": 95,
+      "name": "O.Dango",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 6.4,
+      "expected_points": 4.170509749524281,
+      "points_per_million": 0.6516421483631688,
+      "appearance_probability": 0.9060565585819059
+    },
+    {
+      "element": 15,
+      "name": "\u00d8degaard",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 6.8,
+      "expected_points": 4.163824930927121,
+      "points_per_million": 0.6123271957245766,
+      "appearance_probability": 0.8713967942475315
+    },
+    {
+      "element": 53,
+      "name": "Manzambi",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 6.2,
+      "expected_points": 4.163655551161604,
+      "points_per_million": 0.671557346961549,
+      "appearance_probability": 0.8356782849073933
+    },
+    {
+      "element": 106,
+      "name": "Thiago",
+      "position": "FWD",
+      "team": "BRE",
+      "price_millions": 7.9,
+      "expected_points": 4.146426549612025,
+      "points_per_million": 0.5248641202040538,
+      "appearance_probability": 0.6834714074535411
+    },
+    {
+      "element": 105,
+      "name": "Anthony",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.9,
+      "expected_points": 4.122496347304727,
+      "points_per_million": 0.6987281944584283,
+      "appearance_probability": 0.9760945863606025
+    },
+    {
+      "element": 236,
+      "name": "Dewsbury-Hall",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 6.7,
+      "expected_points": 4.093656770206255,
+      "points_per_million": 0.6109935477919785,
+      "appearance_probability": 0.9270934973927476
+    },
+    {
+      "element": 60,
+      "name": "Hill",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 6.0,
+      "expected_points": 4.091825344001281,
+      "points_per_million": 0.6819708906668801,
+      "appearance_probability": 0.9337749590613991
+    },
+    {
+      "element": 526,
+      "name": "Solanke",
+      "position": "FWD",
+      "team": "TOT",
+      "price_millions": 5.8,
+      "expected_points": 4.075162855734542,
+      "points_per_million": 0.7026142854714728,
+      "appearance_probability": 0.6546146800558507
+    },
+    {
+      "element": 155,
+      "name": "Enzo",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 6.8,
+      "expected_points": 4.0722208826113775,
+      "points_per_million": 0.598856012148732,
+      "appearance_probability": 0.9732037102146134
+    },
+    {
+      "element": 368,
+      "name": "Szoboszlai",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 6.9,
+      "expected_points": 4.071631972423609,
+      "points_per_million": 0.5900915902063202,
+      "appearance_probability": 0.9452789615748072
+    },
+    {
+      "element": 159,
+      "name": "Caicedo",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 5.3,
+      "expected_points": 4.067338348891076,
+      "points_per_million": 0.7674223299794484,
+      "appearance_probability": 0.9031449942041518
+    },
+    {
+      "element": 86,
+      "name": "Lewis-Potter",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.7,
+      "expected_points": 3.9909750582296013,
+      "points_per_million": 0.7001710628472985,
+      "appearance_probability": 0.9080716647775082
+    },
+    {
+      "element": 533,
+      "name": "Mukiele",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 5.3,
+      "expected_points": 3.981998597801647,
+      "points_per_million": 0.7513204901512542,
+      "appearance_probability": 0.9284558274414291
+    },
+    {
+      "element": 558,
+      "name": "Schlager",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 4.9,
+      "expected_points": 3.934677323780622,
+      "points_per_million": 0.8029953722001268,
+      "appearance_probability": 0.7886185150542533
+    },
+    {
+      "element": 109,
+      "name": "Verbruggen",
+      "position": "GK",
+      "team": "BHA",
+      "price_millions": 5.0,
+      "expected_points": 3.907547591230724,
+      "points_per_million": 0.7815095182461448,
+      "appearance_probability": 0.92666407257661
+    },
+    {
+      "element": 334,
+      "name": "Muharemovi\u0107",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 5.5,
+      "expected_points": 3.8722089204759285,
+      "points_per_million": 0.7040379855410779,
+      "appearance_probability": 0.8248329490782969
+    },
+    {
+      "element": 591,
+      "name": "Enciso",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 5.5,
+      "expected_points": 3.8669451544646014,
+      "points_per_million": 0.7030809371753821,
+      "appearance_probability": 0.9271680278142306
+    },
+    {
+      "element": 79,
+      "name": "Evanilson",
+      "position": "FWD",
+      "team": "BOU",
+      "price_millions": 6.7,
+      "expected_points": 3.847212041977381,
+      "points_per_million": 0.5742107525339375,
+      "appearance_probability": 0.9487449660524957
+    },
+    {
+      "element": 45,
+      "name": "McGinn",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.3,
+      "expected_points": 3.8318249831371243,
+      "points_per_million": 0.7229858458749291,
+      "appearance_probability": 0.8717425914002673
+    },
+    {
+      "element": 154,
+      "name": "Palmer",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 9.5,
+      "expected_points": 3.8187709373867733,
+      "points_per_million": 0.4019758881459761,
+      "appearance_probability": 0.9819869162241771
+    },
+    {
+      "element": 445,
+      "name": "Thiaw",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.9,
+      "expected_points": 3.8046945427984076,
+      "points_per_million": 0.7764682740404912,
+      "appearance_probability": 0.9115883023757251
+    },
+    {
+      "element": 362,
+      "name": "Jacquet",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 5.3,
+      "expected_points": 3.7897089499543286,
+      "points_per_million": 0.7150394245196847,
+      "appearance_probability": 0.8012056268504263
+    },
+    {
+      "element": 230,
+      "name": "Branthwaite",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 5.5,
+      "expected_points": 3.780448146309109,
+      "points_per_million": 0.687354208419838,
+      "appearance_probability": 0.826930850507855
+    },
+    {
+      "element": 290,
+      "name": "Slater",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.5,
+      "expected_points": 3.7534229033152213,
+      "points_per_million": 0.8340939785144936,
+      "appearance_probability": 0.8194772629788135
+    },
+    {
+      "element": 85,
+      "name": "Van den Berg",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.9,
+      "expected_points": 3.7512934939865747,
+      "points_per_million": 0.7655701008135867,
+      "appearance_probability": 0.9104469143088388
+    },
+    {
+      "element": 161,
+      "name": "Lavia",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 5.0,
+      "expected_points": 3.736774124700194,
+      "points_per_million": 0.7473548249400388,
+      "appearance_probability": 0.7600296452497542
+    },
+    {
+      "element": 572,
+      "name": "Tzolakis",
+      "position": "GK",
+      "team": "HUL",
+      "price_millions": 4.7,
+      "expected_points": 3.7207232252850364,
+      "points_per_million": 0.7916432394223482,
+      "appearance_probability": 0.7976092286838677
+    },
+    {
+      "element": 449,
+      "name": "Hall",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 5.2,
+      "expected_points": 3.663377283099999,
+      "points_per_million": 0.7044956313653844,
+      "appearance_probability": 0.8849136642691615
+    },
+    {
+      "element": 613,
+      "name": "Ahoka",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.4,
+      "expected_points": 3.6598630355479402,
+      "points_per_million": 0.8317870535336227,
+      "appearance_probability": 0.7737866585997163
+    },
+    {
+      "element": 16,
+      "name": "Madueke",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 6.2,
+      "expected_points": 3.6577404093451347,
+      "points_per_million": 0.5899581305395378,
+      "appearance_probability": 0.8390851873417635
+    },
+    {
+      "element": 211,
+      "name": "Yeremy",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.5,
+      "expected_points": 3.6509752596986376,
+      "points_per_million": 0.6638136835815704,
+      "appearance_probability": 0.7521696987894136
+    },
+    {
+      "element": 515,
+      "name": "Maddison",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 6.2,
+      "expected_points": 3.6056467671434227,
+      "points_per_million": 0.581555930184423,
+      "appearance_probability": 0.6371733364407975
+    },
+    {
+      "element": 279,
+      "name": "Ajayi",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.2,
+      "expected_points": 3.596168913195963,
+      "points_per_million": 0.8562306936180863,
+      "appearance_probability": 0.8209213316251388
+    },
+    {
+      "element": 598,
+      "name": "Elvedi",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.5,
+      "expected_points": 3.5737667420083405,
+      "points_per_million": 0.7941703871129646,
+      "appearance_probability": 0.7837389869212049
+    },
+    {
+      "element": 13,
+      "name": "Rice",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 7.4,
+      "expected_points": 3.569328270031169,
+      "points_per_million": 0.4823416581123201,
+      "appearance_probability": 0.8110289552748784
+    },
+    {
+      "element": 36,
+      "name": "Maatsen",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.4,
+      "expected_points": 3.5627821078395545,
+      "points_per_million": 0.8097232063271714,
+      "appearance_probability": 0.8287555563726487
+    },
+    {
+      "element": 539,
+      "name": "O'Nien",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 3.9,
+      "expected_points": 3.554934269861423,
+      "points_per_million": 0.9115216076567751,
+      "appearance_probability": 0.7714545618967187
+    },
+    {
+      "element": 98,
+      "name": "Janelt",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.0,
+      "expected_points": 3.546755797771272,
+      "points_per_million": 0.7093511595542543,
+      "appearance_probability": 0.8162830337709278
+    },
+    {
+      "element": 1,
+      "name": "Raya",
+      "position": "GK",
+      "team": "ARS",
+      "price_millions": 6.2,
+      "expected_points": 3.546640646906782,
+      "points_per_million": 0.5720388140172229,
+      "appearance_probability": 0.9415763711476774
+    },
+    {
+      "element": 88,
+      "name": "Kayode",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.5,
+      "expected_points": 3.505545893866729,
+      "points_per_million": 0.7790101986370509,
+      "appearance_probability": 0.9106283342446805
+    },
+    {
+      "element": 194,
+      "name": "Thomas-Asante",
+      "position": "FWD",
+      "team": "COV",
+      "price_millions": 5.0,
+      "expected_points": 3.467636954713944,
+      "points_per_million": 0.6935273909427888,
+      "appearance_probability": 0.8022444733341526
+    },
+    {
+      "element": 586,
+      "name": "Mendy",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.1,
+      "expected_points": 3.4642942572353417,
+      "points_per_million": 0.8449498188378883,
+      "appearance_probability": 0.816446315396041
+    },
+    {
+      "element": 265,
+      "name": "Berge",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.8,
+      "expected_points": 3.461259746359561,
+      "points_per_million": 0.7210957804915752,
+      "appearance_probability": 0.9162079519860317
+    },
+    {
+      "element": 73,
+      "name": "Adams",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 5.0,
+      "expected_points": 3.4022616895129194,
+      "points_per_million": 0.6804523379025839,
+      "appearance_probability": 0.863365423742902
+    },
+    {
+      "element": 529,
+      "name": "Roefs",
+      "position": "GK",
+      "team": "SUN",
+      "price_millions": 4.8,
+      "expected_points": 3.3796957030832995,
+      "points_per_million": 0.7041032714756874,
+      "appearance_probability": 0.9009206197642088
+    },
+    {
+      "element": 565,
+      "name": "M.Sangar\u00e9",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.2,
+      "expected_points": 3.3167076009390506,
+      "points_per_million": 0.6378283847959713,
+      "appearance_probability": 0.7909663855901347
+    },
+    {
+      "element": 188,
+      "name": "Torp",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.2,
+      "expected_points": 3.314754850170713,
+      "points_per_million": 0.6374528558020602,
+      "appearance_probability": 0.8470226606899266
+    },
+    {
+      "element": 350,
+      "name": "A.Becker",
+      "position": "GK",
+      "team": "LIV",
+      "price_millions": 5.5,
+      "expected_points": 3.301936268941085,
+      "points_per_million": 0.6003520488983791,
+      "appearance_probability": 0.8637244656561142
+    },
+    {
+      "element": 330,
+      "name": "Bogle",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.9,
+      "expected_points": 3.2988246651251183,
+      "points_per_million": 0.673229523494922,
+      "appearance_probability": 0.7754241469020046
+    },
+    {
+      "element": 459,
+      "name": "L.Miley",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.5,
+      "expected_points": 3.296080233270625,
+      "points_per_million": 0.5992873151401136,
+      "appearance_probability": 0.8332748101693978
+    },
+    {
+      "element": 512,
+      "name": "Kudus",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 6.4,
+      "expected_points": 3.2956035777398385,
+      "points_per_million": 0.5149380590218497,
+      "appearance_probability": 0.894330443029312
+    },
+    {
+      "element": 153,
+      "name": "Disasi",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.4,
+      "expected_points": 3.2587093294396103,
+      "points_per_million": 0.7406157566908205,
+      "appearance_probability": 0.7959325151213341
+    },
+    {
+      "element": 427,
+      "name": "Mbeumo",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 7.5,
+      "expected_points": 3.2565813316377166,
+      "points_per_million": 0.4342108442183622,
+      "appearance_probability": 0.9515167798526274
+    },
+    {
+      "element": 597,
+      "name": "Suzuki",
+      "position": "GK",
+      "team": "AVL",
+      "price_millions": 5.1,
+      "expected_points": 3.2400685602843176,
+      "points_per_million": 0.6353075608400623,
+      "appearance_probability": 0.7652085020012983
+    },
+    {
+      "element": 503,
+      "name": "Van de Ven",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 5.0,
+      "expected_points": 3.216970403859469,
+      "points_per_million": 0.6433940807718938,
+      "appearance_probability": 0.9389574535163288
+    },
+    {
+      "element": 91,
+      "name": "Pinnock",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 4.5,
+      "expected_points": 3.2158369939135403,
+      "points_per_million": 0.7146304430918978,
+      "appearance_probability": 0.9328766951655958
+    },
+    {
+      "element": 583,
+      "name": "Chavarria",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.9,
+      "expected_points": 3.214969239628711,
+      "points_per_million": 0.6561161713527981,
+      "appearance_probability": 0.7925247695135563
+    },
+    {
+      "element": 501,
+      "name": "Danso",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 5.0,
+      "expected_points": 3.196589259102943,
+      "points_per_million": 0.6393178518205886,
+      "appearance_probability": 0.776153115473141
+    },
+    {
+      "element": 650,
+      "name": "Affengruber",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.3,
+      "expected_points": 3.1962093114189454,
+      "points_per_million": 0.7433044910276617,
+      "appearance_probability": 0.7786290991230274
+    },
+    {
+      "element": 87,
+      "name": "Ajer",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.7,
+      "expected_points": 3.18323676049987,
+      "points_per_million": 0.6772844171276319,
+      "appearance_probability": 0.7216143662354072
+    },
+    {
+      "element": 388,
+      "name": "Gu\u00e9hi",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.9,
+      "expected_points": 3.175899094211531,
+      "points_per_million": 0.5382879820697509,
+      "appearance_probability": 0.9338846427238074
+    },
+    {
+      "element": 384,
+      "name": "Donnarumma",
+      "position": "GK",
+      "team": "MCI",
+      "price_millions": 5.3,
+      "expected_points": 3.169818859654712,
+      "points_per_million": 0.5980790301235306,
+      "appearance_probability": 0.9077416444069044
+    },
+    {
+      "element": 400,
+      "name": "Doku",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 7.4,
+      "expected_points": 3.165182280550114,
+      "points_per_million": 0.4277273352094748,
+      "appearance_probability": 0.8853902065778885
+    },
+    {
+      "element": 385,
+      "name": "Trafford",
+      "position": "GK",
+      "team": "LEE",
+      "price_millions": 5.2,
+      "expected_points": 3.1412199451395137,
+      "points_per_million": 0.6040807586806757,
+      "appearance_probability": 0.925252928674727
+    },
+    {
+      "element": 456,
+      "name": "J.Ramsey",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.8,
+      "expected_points": 3.133881227135739,
+      "points_per_million": 0.6528919223199456,
+      "appearance_probability": 0.820310225988057
+    },
+    {
+      "element": 214,
+      "name": "Kamada",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.0,
+      "expected_points": 3.126939888918725,
+      "points_per_million": 0.625387977783745,
+      "appearance_probability": 0.8571425604800285
+    },
+    {
+      "element": 567,
+      "name": "Horn\u00ed\u010dek",
+      "position": "GK",
+      "team": "NEW",
+      "price_millions": 5.0,
+      "expected_points": 3.1155610379729786,
+      "points_per_million": 0.6231122075945957,
+      "appearance_probability": 0.7619741272933697
+    },
+    {
+      "element": 61,
+      "name": "Truffert",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 5.4,
+      "expected_points": 3.1104508159118534,
+      "points_per_million": 0.5760094103540468,
+      "appearance_probability": 0.9416204690473998
+    },
+    {
+      "element": 226,
+      "name": "Pickford",
+      "position": "GK",
+      "team": "EVE",
+      "price_millions": 5.5,
+      "expected_points": 3.106064974111803,
+      "points_per_million": 0.5647390862021461,
+      "appearance_probability": 0.9334978216750819
+    },
+    {
+      "element": 68,
+      "name": "Tavernier",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 6.8,
+      "expected_points": 3.1047435494902316,
+      "points_per_million": 0.4565799337485635,
+      "appearance_probability": 0.9503845095142495
+    },
+    {
+      "element": 536,
+      "name": "Reinildo",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.4,
+      "expected_points": 3.1013515151617144,
+      "points_per_million": 0.7048526170822077,
+      "appearance_probability": 0.8578248334887049
+    },
+    {
+      "element": 198,
+      "name": "Henderson",
+      "position": "GK",
+      "team": "CRY",
+      "price_millions": 4.9,
+      "expected_points": 3.0996394732391788,
+      "points_per_million": 0.6325794843345263,
+      "appearance_probability": 0.9142684442577474
+    },
+    {
+      "element": 496,
+      "name": "Kinsky",
+      "position": "GK",
+      "team": "TOT",
+      "price_millions": 4.5,
+      "expected_points": 3.096993731607963,
+      "points_per_million": 0.688220829246214,
+      "appearance_probability": 0.7589424787025915
+    },
+    {
+      "element": 70,
+      "name": "Kluivert",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 5.9,
+      "expected_points": 3.0845264970485125,
+      "points_per_million": 0.522801101194663,
+      "appearance_probability": 0.6959324436543899
+    },
+    {
+      "element": 201,
+      "name": "Mu\u00f1oz",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 5.2,
+      "expected_points": 3.0809408389237167,
+      "points_per_million": 0.5924886228699455,
+      "appearance_probability": 0.9650474590038015
+    },
+    {
+      "element": 151,
+      "name": "Acheampong",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.5,
+      "expected_points": 3.0775841569956377,
+      "points_per_million": 0.683907590443475,
+      "appearance_probability": 0.7780306780993532
+    },
+    {
+      "element": 210,
+      "name": "Wharton",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.2,
+      "expected_points": 3.0531686595464507,
+      "points_per_million": 0.5871478191435482,
+      "appearance_probability": 0.8715121266382219
+    },
+    {
+      "element": 474,
+      "name": "Jair Cunha",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 4.4,
+      "expected_points": 3.048866558764136,
+      "points_per_million": 0.6929242179009399,
+      "appearance_probability": 0.768624392266897
+    },
+    {
+      "element": 589,
+      "name": "Gourna-Douath",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.9,
+      "expected_points": 3.0481238860018958,
+      "points_per_million": 0.6220660991840603,
+      "appearance_probability": 0.8379832825519452
+    },
+    {
+      "element": 28,
+      "name": "Martinez",
+      "position": "GK",
+      "team": "CHE",
+      "price_millions": 4.9,
+      "expected_points": 3.048047528931667,
+      "points_per_million": 0.6220505161085034,
+      "appearance_probability": 0.9561933445772595
+    },
+    {
+      "element": 233,
+      "name": "Mykolenko",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 4.5,
+      "expected_points": 3.046437306434782,
+      "points_per_million": 0.6769860680966182,
+      "appearance_probability": 0.9026179309280623
+    },
+    {
+      "element": 499,
+      "name": "Pedro Porro",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 5.3,
+      "expected_points": 2.987694267991245,
+      "points_per_million": 0.5637158996209897,
+      "appearance_probability": 0.7837341625888152
+    },
+    {
+      "element": 656,
+      "name": "Mfuni",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 4.0,
+      "expected_points": 2.9800476982342614,
+      "points_per_million": 0.7450119245585654,
+      "appearance_probability": 0.919903347005966
+    },
+    {
+      "element": 113,
+      "name": "F.Kad\u0131o\u011flu",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.3,
+      "expected_points": 2.971326451750873,
+      "points_per_million": 0.6910061515699705,
+      "appearance_probability": 0.9069316038236089
+    },
+    {
+      "element": 202,
+      "name": "Richards",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.8,
+      "expected_points": 2.9592025852332418,
+      "points_per_million": 0.6165005385902588,
+      "appearance_probability": 0.9160321870950029
+    },
+    {
+      "element": 417,
+      "name": "Dalot",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.6,
+      "expected_points": 2.9508881183893707,
+      "points_per_million": 0.6414974170411676,
+      "appearance_probability": 0.8744409792729766
+    },
+    {
+      "element": 300,
+      "name": "Walton",
+      "position": "GK",
+      "team": "IPS",
+      "price_millions": 4.4,
+      "expected_points": 2.9477491792639867,
+      "points_per_million": 0.6699429952872696,
+      "appearance_probability": 0.7733492048303824
+    },
+    {
+      "element": 581,
+      "name": "Diomande",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 5.3,
+      "expected_points": 2.9472810348143215,
+      "points_per_million": 0.5560907612857211,
+      "appearance_probability": 0.6759233633742934
+    },
+    {
+      "element": 328,
+      "name": "Struijk",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.9,
+      "expected_points": 2.940729920937079,
+      "points_per_million": 0.6001489634565468,
+      "appearance_probability": 0.9753687479475854
+    },
+    {
+      "element": 390,
+      "name": "R\u00faben",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.4,
+      "expected_points": 2.923285016557675,
+      "points_per_million": 0.5413490771403102,
+      "appearance_probability": 0.6066954758246849
+    },
+    {
+      "element": 502,
+      "name": "Robertson",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 4.3,
+      "expected_points": 2.915700546336366,
+      "points_per_million": 0.6780698944968293,
+      "appearance_probability": 0.9365737248941133
+    },
+    {
+      "element": 630,
+      "name": "Harwood-Bellis",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.5,
+      "expected_points": 2.9122152595354387,
+      "points_per_million": 0.6471589465634309,
+      "appearance_probability": 0.7790651879255754
+    },
+    {
+      "element": 57,
+      "name": "Petrovi\u0107",
+      "position": "GK",
+      "team": "BOU",
+      "price_millions": 4.5,
+      "expected_points": 2.9072694585786696,
+      "points_per_million": 0.6460598796841488,
+      "appearance_probability": 0.9049598550232796
+    },
+    {
+      "element": 418,
+      "name": "Maguire",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.5,
+      "expected_points": 2.902369855568683,
+      "points_per_million": 0.644971079015263,
+      "appearance_probability": 0.6901710538636375
+    },
+    {
+      "element": 185,
+      "name": "Sakamoto",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.8,
+      "expected_points": 2.8960623006218045,
+      "points_per_million": 0.6033463126295426,
+      "appearance_probability": 0.8281144155913277
+    },
+    {
+      "element": 250,
+      "name": "Leno",
+      "position": "GK",
+      "team": "FUL",
+      "price_millions": 4.5,
+      "expected_points": 2.8949135888775617,
+      "points_per_million": 0.6433141308616803,
+      "appearance_probability": 0.9025879782791545
+    },
+    {
+      "element": 642,
+      "name": "Thomas",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.5,
+      "expected_points": 2.8804562619988383,
+      "points_per_million": 0.5237193203634252,
+      "appearance_probability": 0.8668038675705224
+    },
+    {
+      "element": 412,
+      "name": "Lammens",
+      "position": "GK",
+      "team": "MUN",
+      "price_millions": 4.7,
+      "expected_points": 2.8794499996488274,
+      "points_per_million": 0.6126489360954952,
+      "appearance_probability": 0.870540350435123
+    },
+    {
+      "element": 358,
+      "name": "Kerkez",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 5.2,
+      "expected_points": 2.8716105183412277,
+      "points_per_million": 0.5522327919886976,
+      "appearance_probability": 0.9100778358909082
+    },
+    {
+      "element": 467,
+      "name": "Sels",
+      "position": "GK",
+      "team": "NFO",
+      "price_millions": 4.9,
+      "expected_points": 2.8512887197500185,
+      "points_per_million": 0.5818956570918404,
+      "appearance_probability": 0.8875514546854324
+    },
+    {
+      "element": 332,
+      "name": "Justin",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.6,
+      "expected_points": 2.8431384027433713,
+      "points_per_million": 0.6180735658137764,
+      "appearance_probability": 0.8662783716130359
+    },
+    {
+      "element": 367,
+      "name": "Gakpo",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 7.0,
+      "expected_points": 2.8269985358069625,
+      "points_per_million": 0.40385693368670894,
+      "appearance_probability": 0.5290029122874242
+    },
+    {
+      "element": 277,
+      "name": "Egan",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 2.8255118119487546,
+      "points_per_million": 0.7244902081919884,
+      "appearance_probability": 0.6649022400265638
+    },
+    {
+      "element": 571,
+      "name": "Florentino",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.8,
+      "expected_points": 2.8208495400382536,
+      "points_per_million": 0.5876769875079695,
+      "appearance_probability": 0.9749110664510748
+    },
+    {
+      "element": 110,
+      "name": "Rushworth",
+      "position": "GK",
+      "team": "COV",
+      "price_millions": 4.4,
+      "expected_points": 2.81651531738092,
+      "points_per_million": 0.6401171175865727,
+      "appearance_probability": 0.9163850405444204
+    },
+    {
+      "element": 304,
+      "name": "O'Shea",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.9,
+      "expected_points": 2.8092566481562495,
+      "points_per_million": 0.7203222174759615,
+      "appearance_probability": 0.7924967873984814
+    },
+    {
+      "element": 315,
+      "name": "Fatawu",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 5.3,
+      "expected_points": 2.798987262253279,
+      "points_per_million": 0.5281108041987319,
+      "appearance_probability": 0.839074875310635
+    },
+    {
+      "element": 391,
+      "name": "Gvardiol",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.5,
+      "expected_points": 2.785190990662037,
+      "points_per_million": 0.5063983619385521,
+      "appearance_probability": 0.8411994682851931
+    },
+    {
+      "element": 34,
+      "name": "Pau",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.4,
+      "expected_points": 2.7667899869530297,
+      "points_per_million": 0.6288159061256885,
+      "appearance_probability": 0.8314002354534532
+    },
+    {
+      "element": 112,
+      "name": "Van Hecke",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 5.2,
+      "expected_points": 2.7643245463400383,
+      "points_per_million": 0.5316008742961612,
+      "appearance_probability": 0.7997052714722888
+    },
+    {
+      "element": 557,
+      "name": "Tzolis",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 6.0,
+      "expected_points": 2.757986311648328,
+      "points_per_million": 0.4596643852747213,
+      "appearance_probability": 0.6639293321109346
+    },
+    {
+      "element": 345,
+      "name": "Tanaka",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 4.9,
+      "expected_points": 2.745184149818866,
+      "points_per_million": 0.5602416632283399,
+      "appearance_probability": 0.8303494581893524
+    },
+    {
+      "element": 639,
+      "name": "Andr\u00e9s",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.5,
+      "expected_points": 2.734909856818283,
+      "points_per_million": 0.49725633760332416,
+      "appearance_probability": 0.6684456654727848
+    },
+    {
+      "element": 173,
+      "name": "Thomas",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 2.7320839564784625,
+      "points_per_million": 0.7005343478149904,
+      "appearance_probability": 0.8031220033517007
+    },
+    {
+      "element": 339,
+      "name": "Longstaff",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 4.8,
+      "expected_points": 2.730543185444353,
+      "points_per_million": 0.5688631636342403,
+      "appearance_probability": 0.7825628367940434
+    },
+    {
+      "element": 96,
+      "name": "Damsgaard",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.2,
+      "expected_points": 2.7145499497775374,
+      "points_per_million": 0.5220288364956802,
+      "appearance_probability": 0.8427080957121567
+    },
+    {
+      "element": 592,
+      "name": "Ouattara",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 4.0,
+      "expected_points": 2.7051630837383582,
+      "points_per_million": 0.6762907709345896,
+      "appearance_probability": 0.7963919932664155
+    },
+    {
+      "element": 472,
+      "name": "Murillo",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 5.5,
+      "expected_points": 2.6854960269061023,
+      "points_per_million": 0.4882720048920186,
+      "appearance_probability": 0.7729639617327962
+    },
+    {
+      "element": 52,
+      "name": "Alysson",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.1,
+      "expected_points": 2.674253366818854,
+      "points_per_million": 0.5243634052585989,
+      "appearance_probability": 0.7535795706516388
+    },
+    {
+      "element": 289,
+      "name": "Crooks",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.3,
+      "expected_points": 2.661759009492068,
+      "points_per_million": 0.6190137231376902,
+      "appearance_probability": 0.8106679329301072
+    },
+    {
+      "element": 455,
+      "name": "Tonali",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.2,
+      "expected_points": 2.6462060481217455,
+      "points_per_million": 0.5088857784849511,
+      "appearance_probability": 0.7901857900081182
+    },
+    {
+      "element": 627,
+      "name": "Barcola",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 8.0,
+      "expected_points": 2.6457625030566776,
+      "points_per_million": 0.3307203128820847,
+      "appearance_probability": 0.7668644010141532
+    },
+    {
+      "element": 162,
+      "name": "Andrey Santos",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.6,
+      "expected_points": 2.625083447224836,
+      "points_per_million": 0.5706703146140948,
+      "appearance_probability": 0.7525099927831747
+    },
+    {
+      "element": 237,
+      "name": "Ndiaye",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 5.6,
+      "expected_points": 2.61837868780122,
+      "points_per_million": 0.46756762282164643,
+      "appearance_probability": 0.9582620481393174
+    },
+    {
+      "element": 43,
+      "name": "Tielemans",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.5,
+      "expected_points": 2.6081580278984986,
+      "points_per_million": 0.47421055052699973,
+      "appearance_probability": 0.9476218644622186
+    },
+    {
+      "element": 64,
+      "name": "Smith",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.5,
+      "expected_points": 2.576607270317919,
+      "points_per_million": 0.572579393403982,
+      "appearance_probability": 0.8311522804214102
+    },
+    {
+      "element": 31,
+      "name": "Konsa",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 4.6,
+      "expected_points": 2.57648304717274,
+      "points_per_million": 0.5601050102549435,
+      "appearance_probability": 0.6012721009719381
+    },
+    {
+      "element": 138,
+      "name": "Kostoulas",
+      "position": "FWD",
+      "team": "BHA",
+      "price_millions": 5.4,
+      "expected_points": 2.573521143105936,
+      "points_per_million": 0.47657798946406216,
+      "appearance_probability": 0.7591714275001845
+    },
+    {
+      "element": 553,
+      "name": "Isidor",
+      "position": "FWD",
+      "team": "SUN",
+      "price_millions": 5.3,
+      "expected_points": 2.56890588643577,
+      "points_per_million": 0.4846992238558057,
+      "appearance_probability": 0.5128870984258536
+    },
+    {
+      "element": 372,
+      "name": "Mac Allister",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 5.4,
+      "expected_points": 2.5470030612644488,
+      "points_per_million": 0.47166723356749046,
+      "appearance_probability": 0.7692506593186037
+    },
+    {
+      "element": 634,
+      "name": "Fernandez-Pardo",
+      "position": "FWD",
+      "team": "NEW",
+      "price_millions": 5.8,
+      "expected_points": 2.532720234766257,
+      "points_per_million": 0.4366759025459064,
+      "appearance_probability": 0.4989719027284861
+    },
+    {
+      "element": 47,
+      "name": "Kamara",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.9,
+      "expected_points": 2.517096449523065,
+      "points_per_million": 0.5136931529638907,
+      "appearance_probability": 0.6673835315470861
+    },
+    {
+      "element": 448,
+      "name": "Burn",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.8,
+      "expected_points": 2.514554313569857,
+      "points_per_million": 0.5238654819937203,
+      "appearance_probability": 0.44262634475661605
+    },
+    {
+      "element": 393,
+      "name": "Khusanov",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.3,
+      "expected_points": 2.4727431559432644,
+      "points_per_million": 0.4665553124421254,
+      "appearance_probability": 0.688553176656579
+    },
+    {
+      "element": 69,
+      "name": "Scott",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 5.9,
+      "expected_points": 2.4643226791812167,
+      "points_per_million": 0.4176818100307147,
+      "appearance_probability": 0.9432514433839241
+    },
+    {
+      "element": 247,
+      "name": "Hackney",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 5.2,
+      "expected_points": 2.463835413270075,
+      "points_per_million": 0.47381450255193747,
+      "appearance_probability": 0.7938111352900613
+    },
+    {
+      "element": 10,
+      "name": "White",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 5.2,
+      "expected_points": 2.4458752019189345,
+      "points_per_million": 0.47036061575364124,
+      "appearance_probability": 0.5169132903830123
+    },
+    {
+      "element": 483,
+      "name": "Ndoye",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 5.4,
+      "expected_points": 2.4368888274857725,
+      "points_per_million": 0.4512757087936615,
+      "appearance_probability": 0.6926555843277215
+    },
+    {
+      "element": 136,
+      "name": "Welbeck",
+      "position": "FWD",
+      "team": "CHE",
+      "price_millions": 5.7,
+      "expected_points": 2.432360004357146,
+      "points_per_million": 0.42672982532581505,
+      "appearance_probability": 0.9565943083116056
+    },
+    {
+      "element": 246,
+      "name": "R\u00f6hl",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 4.9,
+      "expected_points": 2.4300420037448927,
+      "points_per_million": 0.49592693953977396,
+      "appearance_probability": 0.7929433017847612
+    },
+    {
+      "element": 377,
+      "name": "Munoz",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 6.4,
+      "expected_points": 2.4134541122838633,
+      "points_per_million": 0.3771022050443536,
+      "appearance_probability": 0.8352787090021486
+    },
+    {
+      "element": 647,
+      "name": "Osorio",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.4,
+      "expected_points": 2.410628558233232,
+      "points_per_million": 0.44641269596911703,
+      "appearance_probability": 0.6599843272349579
+    },
+    {
+      "element": 207,
+      "name": "Mingueza",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.2,
+      "expected_points": 2.4057867425719914,
+      "points_per_million": 0.5728063672790455,
+      "appearance_probability": 0.6285533069004112
+    },
+    {
+      "element": 229,
+      "name": "Tarkowski",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 6.1,
+      "expected_points": 2.4038356437593844,
+      "points_per_million": 0.3940714170097352,
+      "appearance_probability": 0.5340170079275206
+    },
+    {
+      "element": 286,
+      "name": "Belloumi",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 2.3976830116854266,
+      "points_per_million": 0.47953660233708534,
+      "appearance_probability": 0.8427414821812904
+    },
+    {
+      "element": 584,
+      "name": "Hamer",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.2,
+      "expected_points": 2.373152279354739,
+      "points_per_million": 0.4563754383374498,
+      "appearance_probability": 0.8470226606899266
+    },
+    {
+      "element": 245,
+      "name": "Dibling",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 5.3,
+      "expected_points": 2.352638643276611,
+      "points_per_million": 0.4438940836370964,
+      "appearance_probability": 0.6703120969119233
+    },
+    {
+      "element": 516,
+      "name": "Bentancur",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.4,
+      "expected_points": 2.344880658682763,
+      "points_per_million": 0.43423715901532645,
+      "appearance_probability": 0.6126311960219325
+    },
+    {
+      "element": 175,
+      "name": "van Ewijk",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.8,
+      "expected_points": 2.3309634579772913,
+      "points_per_million": 0.6134114363098135,
+      "appearance_probability": 0.7990404231324862
+    },
+    {
+      "element": 238,
+      "name": "Grealish",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 6.5,
+      "expected_points": 2.3279747944062574,
+      "points_per_million": 0.35814996837019347,
+      "appearance_probability": 0.8701762244129775
+    },
+    {
+      "element": 256,
+      "name": "Tete",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.4,
+      "expected_points": 2.3249855360445126,
+      "points_per_million": 0.5284058036464802,
+      "appearance_probability": 0.835748095066122
+    },
+    {
+      "element": 123,
+      "name": "Hinshelwood",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.8,
+      "expected_points": 2.319322231648966,
+      "points_per_million": 0.39988314338775277,
+      "appearance_probability": 0.7550548867328256
+    },
+    {
+      "element": 316,
+      "name": "Emersonn",
+      "position": "FWD",
+      "team": "IPS",
+      "price_millions": 5.3,
+      "expected_points": 2.3091626351288603,
+      "points_per_million": 0.43569106323186046,
+      "appearance_probability": 0.6607761531687304
+    },
+    {
+      "element": 259,
+      "name": "Diop",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.8,
+      "expected_points": 2.307627511320761,
+      "points_per_million": 0.6072703977159898,
+      "appearance_probability": 0.9300149540343029
+    },
+    {
+      "element": 306,
+      "name": "Greaves",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.8,
+      "expected_points": 2.293450935202798,
+      "points_per_million": 0.60353971979021,
+      "appearance_probability": 0.5030045336400525
+    },
+    {
+      "element": 114,
+      "name": "Boscagli",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.5,
+      "expected_points": 2.280850057546761,
+      "points_per_million": 0.5068555683437247,
+      "appearance_probability": 0.5003406192928622
+    },
+    {
+      "element": 67,
+      "name": "Rayan",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 6.3,
+      "expected_points": 2.252733700716642,
+      "points_per_million": 0.35757677789153053,
+      "appearance_probability": 0.9528016164461387
+    },
+    {
+      "element": 423,
+      "name": "Shaw",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.2,
+      "expected_points": 2.240134744616621,
+      "points_per_million": 0.5333654153849098,
+      "appearance_probability": 0.904073339389112
+    },
+    {
+      "element": 430,
+      "name": "Mount",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.4,
+      "expected_points": 2.2222918896862525,
+      "points_per_million": 0.41153553512708374,
+      "appearance_probability": 0.6755023966183954
+    },
+    {
+      "element": 5,
+      "name": "J.Timber",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 6.5,
+      "expected_points": 2.1879750117634535,
+      "points_per_million": 0.3366115402713005,
+      "appearance_probability": 0.8011941844232476
+    },
+    {
+      "element": 6,
+      "name": "Saliba",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 5.9,
+      "expected_points": 2.1525100349389326,
+      "points_per_million": 0.3648322093116835,
+      "appearance_probability": 0.5022698567034409
+    },
+    {
+      "element": 261,
+      "name": "Iwobi",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.4,
+      "expected_points": 2.147133058487323,
+      "points_per_million": 0.39761723305320795,
+      "appearance_probability": 0.8714957500674881
+    },
+    {
+      "element": 305,
+      "name": "Davis",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.9,
+      "expected_points": 2.1196041907369096,
+      "points_per_million": 0.543488254035105,
+      "appearance_probability": 0.7924967873984814
+    },
+    {
+      "element": 440,
+      "name": "Zirkzee",
+      "position": "FWD",
+      "team": "MUN",
+      "price_millions": 5.3,
+      "expected_points": 2.0969452691325876,
+      "points_per_million": 0.39565005077973353,
+      "appearance_probability": 0.7637240652400447
+    },
+    {
+      "element": 616,
+      "name": "Bouaddi",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 5.5,
+      "expected_points": 2.094490840663063,
+      "points_per_million": 0.3808165164841933,
+      "appearance_probability": 0.7797543947541767
+    },
+    {
+      "element": 8,
+      "name": "Calafiori",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 5.5,
+      "expected_points": 2.0914608337550202,
+      "points_per_million": 0.3802656061372764,
+      "appearance_probability": 0.6071991304658457
+    },
+    {
+      "element": 203,
+      "name": "Canvot",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.7,
+      "expected_points": 2.0602999458530453,
+      "points_per_million": 0.4383616906070309,
+      "appearance_probability": 0.5433648066104607
+    },
+    {
+      "element": 465,
+      "name": "Osula",
+      "position": "FWD",
+      "team": "NEW",
+      "price_millions": 5.8,
+      "expected_points": 2.046075169277998,
+      "points_per_million": 0.35277158090999966,
+      "appearance_probability": 0.6254486842286057
+    },
+    {
+      "element": 457,
+      "name": "J.Murphy",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.9,
+      "expected_points": 2.042852396651475,
+      "points_per_million": 0.3462461689239788,
+      "appearance_probability": 0.8965655109509557
+    },
+    {
+      "element": 375,
+      "name": "Nyoni",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 4.8,
+      "expected_points": 2.0392473574251033,
+      "points_per_million": 0.4248431994635632,
+      "appearance_probability": 0.7392192958160317
+    },
+    {
+      "element": 397,
+      "name": "Semenyo",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 8.1,
+      "expected_points": 2.0181357845415926,
+      "points_per_million": 0.24915256599278923,
+      "appearance_probability": 0.8324455265118483
+    },
+    {
+      "element": 14,
+      "name": "Eze",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 6.2,
+      "expected_points": 2.0066153222817062,
+      "points_per_million": 0.32364763262608165,
+      "appearance_probability": 0.9008621256614592
+    },
+    {
+      "element": 331,
+      "name": "Gudmundsson",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.5,
+      "expected_points": 2.002121252805178,
+      "points_per_million": 0.4449158339567062,
+      "appearance_probability": 0.36933136094889657
+    },
+    {
+      "element": 432,
+      "name": "Mainoo",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.5,
+      "expected_points": 1.9987855912446106,
+      "points_per_million": 0.36341556204447467,
+      "appearance_probability": 0.7261194401392116
+    },
+    {
+      "element": 469,
+      "name": "N.Williams",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 4.8,
+      "expected_points": 1.979138757782787,
+      "points_per_million": 0.41232057453808063,
+      "appearance_probability": 0.9172512606928702
+    },
+    {
+      "element": 257,
+      "name": "Bassey",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.5,
+      "expected_points": 1.9728724768737442,
+      "points_per_million": 0.43841610597194314,
+      "appearance_probability": 0.7450661821434567
+    },
+    {
+      "element": 454,
+      "name": "Elanga",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 6.0,
+      "expected_points": 1.9487408935522443,
+      "points_per_million": 0.32479014892537406,
+      "appearance_probability": 0.7499347856108118
+    },
+    {
+      "element": 389,
+      "name": "Matheus N.",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.9,
+      "expected_points": 1.938358458465468,
+      "points_per_million": 0.32853533194329965,
+      "appearance_probability": 0.7791884789683501
+    },
+    {
+      "element": 491,
+      "name": "Igor Jesus",
+      "position": "FWD",
+      "team": "NFO",
+      "price_millions": 5.6,
+      "expected_points": 1.934957454468131,
+      "points_per_million": 0.3455281168693091,
+      "appearance_probability": 0.7493931327885315
+    },
+    {
+      "element": 9,
+      "name": "Hincapie",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 5.2,
+      "expected_points": 1.9289367507084982,
+      "points_per_million": 0.37094937513624965,
+      "appearance_probability": 0.8532414517191126
+    },
+    {
+      "element": 489,
+      "name": "Yates",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 4.3,
+      "expected_points": 1.845486028761487,
+      "points_per_million": 0.4291827973863923,
+      "appearance_probability": 0.7791091528345558
+    },
+    {
+      "element": 601,
+      "name": "Williams-Barnett",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 4.4,
+      "expected_points": 1.8419888623034875,
+      "points_per_million": 0.41863383234170165,
+      "appearance_probability": 0.5941025816392196
+    },
+    {
+      "element": 152,
+      "name": "Palestra",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 5.2,
+      "expected_points": 1.8372905175822314,
+      "points_per_million": 0.3533250995350445,
+      "appearance_probability": 0.5188344861392419
+    },
+    {
+      "element": 548,
+      "name": "Rigg",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.7,
+      "expected_points": 1.7814330199305022,
+      "points_per_million": 0.3790283021128728,
+      "appearance_probability": 0.49165285592332214
+    },
+    {
+      "element": 545,
+      "name": "Sadiki",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.7,
+      "expected_points": 1.7659760597115608,
+      "points_per_million": 0.3757395871726725,
+      "appearance_probability": 0.7711506173300594
+    },
+    {
+      "element": 129,
+      "name": "Ayari",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.2,
+      "expected_points": 1.7629455654459822,
+      "points_per_million": 0.33902799335499656,
+      "appearance_probability": 0.8770255433848279
+    },
+    {
+      "element": 428,
+      "name": "Cunha",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 7.7,
+      "expected_points": 1.7488638100143088,
+      "points_per_million": 0.22712517013172842,
+      "appearance_probability": 0.8174314385494184
+    },
+    {
+      "element": 25,
+      "name": "Gy\u00f6keres",
+      "position": "FWD",
+      "team": "ARS",
+      "price_millions": 6.9,
+      "expected_points": 1.748584168546862,
+      "points_per_million": 0.2534179954415742,
+      "appearance_probability": 0.7656267455459228
+    },
+    {
+      "element": 429,
+      "name": "Rashford",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 6.8,
+      "expected_points": 1.7444351826785585,
+      "points_per_million": 0.2565345856880233,
+      "appearance_probability": 0.3536050650859036
+    },
+    {
+      "element": 460,
+      "name": "Willock",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.0,
+      "expected_points": 1.7275182726665415,
+      "points_per_million": 0.3455036545333083,
+      "appearance_probability": 0.6780240235879577
+    },
+    {
+      "element": 32,
+      "name": "Cash",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.3,
+      "expected_points": 1.7051784737130213,
+      "points_per_million": 0.3965531334216329,
+      "appearance_probability": 0.8885950974497361
+    },
+    {
+      "element": 78,
+      "name": "Kroupi.Jr",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 7.3,
+      "expected_points": 1.6989417927770691,
+      "points_per_million": 0.23273175243521496,
+      "appearance_probability": 0.9477929068204254
+    },
+    {
+      "element": 638,
+      "name": "Norton-Cuffy",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 1.6749283544059983,
+      "points_per_million": 0.42946880882205085,
+      "appearance_probability": 0.8077593828837067
+    },
+    {
+      "element": 267,
+      "name": "Luki\u0107",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.9,
+      "expected_points": 1.659370859085598,
+      "points_per_million": 0.3386471140991016,
+      "appearance_probability": 0.7789173995892448
+    },
+    {
+      "element": 260,
+      "name": "Wilson",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 6.1,
+      "expected_points": 1.6546784301882356,
+      "points_per_million": 0.2712587590472518,
+      "appearance_probability": 0.9716445241155143
+    },
+    {
+      "element": 458,
+      "name": "Joelinton",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.4,
+      "expected_points": 1.654235098649617,
+      "points_per_million": 0.3063398330832624,
+      "appearance_probability": 0.5947510982897272
+    },
+    {
+      "element": 405,
+      "name": "N.Gonzalez",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.5,
+      "expected_points": 1.651628262212266,
+      "points_per_million": 0.30029604767495743,
+      "appearance_probability": 0.7762382981673198
+    },
+    {
+      "element": 471,
+      "name": "Milenkovi\u0107",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 5.4,
+      "expected_points": 1.637149084360065,
+      "points_per_million": 0.30317575636297495,
+      "appearance_probability": 0.5335090976933599
+    },
+    {
+      "element": 401,
+      "name": "Marmoush",
+      "position": "FWD",
+      "team": "TOT",
+      "price_millions": 7.0,
+      "expected_points": 1.611051739192088,
+      "points_per_million": 0.23015024845601256,
+      "appearance_probability": 0.9534805923912454
+    },
+    {
+      "element": 41,
+      "name": "Buend\u00eda",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.7,
+      "expected_points": 1.6109336138955732,
+      "points_per_million": 0.28261993226238125,
+      "appearance_probability": 0.7390042255662755
+    },
+    {
+      "element": 387,
+      "name": "O'Reilly",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 6.1,
+      "expected_points": 1.5977871751955472,
+      "points_per_million": 0.26193232380254877,
+      "appearance_probability": 0.7874837232019597
+    },
+    {
+      "element": 125,
+      "name": "Georginio",
+      "position": "FWD",
+      "team": "BHA",
+      "price_millions": 5.1,
+      "expected_points": 1.595632779947559,
+      "points_per_million": 0.3128691725387371,
+      "appearance_probability": 0.8363248912721611
+    },
+    {
+      "element": 631,
+      "name": "Mbaye",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 6.0,
+      "expected_points": 1.5798360314920918,
+      "points_per_million": 0.263306005248682,
+      "appearance_probability": 0.826354471615369
+    },
+    {
+      "element": 282,
+      "name": "Giles",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.0,
+      "expected_points": 1.565989056379465,
+      "points_per_million": 0.39149726409486624,
+      "appearance_probability": 0.3345997111058021
+    },
+    {
+      "element": 231,
+      "name": "Keane",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 4.6,
+      "expected_points": 1.564598339173679,
+      "points_per_million": 0.34013007373340853,
+      "appearance_probability": 0.6090680991168022
+    },
+    {
+      "element": 213,
+      "name": "Lerma",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.8,
+      "expected_points": 1.5628055474090117,
+      "points_per_million": 0.3255844890435441,
+      "appearance_probability": 0.8613284750105433
+    },
+    {
+      "element": 525,
+      "name": "Fernandes",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.5,
+      "expected_points": 1.5622803569221013,
+      "points_per_million": 0.2840509739858366,
+      "appearance_probability": 0.6164233157829327
+    },
+    {
+      "element": 415,
+      "name": "Dorgu",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.7,
+      "expected_points": 1.5544543855909672,
+      "points_per_million": 0.2727112957177135,
+      "appearance_probability": 0.8325030289205342
+    },
+    {
+      "element": 522,
+      "name": "Gray",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 4.8,
+      "expected_points": 1.5339131090236264,
+      "points_per_million": 0.31956523104658885,
+      "appearance_probability": 0.6898042973543232
+    },
+    {
+      "element": 551,
+      "name": "N.Angulo",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.9,
+      "expected_points": 1.4970859581202327,
+      "points_per_million": 0.3055277465551495,
+      "appearance_probability": 0.8379067297499532
+    },
+    {
+      "element": 144,
+      "name": "Gusto",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.7,
+      "expected_points": 1.4943621460318521,
+      "points_per_million": 0.3179493927727345,
+      "appearance_probability": 0.7341268936869569
+    },
+    {
+      "element": 232,
+      "name": "O'Brien",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 4.8,
+      "expected_points": 1.4844851879052818,
+      "points_per_million": 0.3092677474802671,
+      "appearance_probability": 0.649438882136959
+    },
+    {
+      "element": 640,
+      "name": "Flemming",
+      "position": "FWD",
+      "team": "IPS",
+      "price_millions": 5.4,
+      "expected_points": 1.46225953178868,
+      "points_per_million": 0.2707888021830889,
+      "appearance_probability": 0.9564024164735905
+    },
+    {
+      "element": 655,
+      "name": "Gboho",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.5,
+      "expected_points": 1.4485943855623453,
+      "points_per_million": 0.2633807973749719,
+      "appearance_probability": 0.8614800898977961
+    },
+    {
+      "element": 119,
+      "name": "Costinha",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.5,
+      "expected_points": 1.444144654192728,
+      "points_per_million": 0.3209210342650507,
+      "appearance_probability": 0.6419050488942192
+    },
+    {
+      "element": 157,
+      "name": "Est\u00eav\u00e3o",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 6.3,
+      "expected_points": 1.3748665834121294,
+      "points_per_million": 0.21823279101779833,
+      "appearance_probability": 0.7036397295155494
+    },
+    {
+      "element": 94,
+      "name": "Schade",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.8,
+      "expected_points": 1.370602475049974,
+      "points_per_million": 0.23631077156034033,
+      "appearance_probability": 0.9376122465309705
+    },
+    {
+      "element": 310,
+      "name": "Matusiwa",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.9,
+      "expected_points": 1.3326113331746987,
+      "points_per_million": 0.271961496566265,
+      "appearance_probability": 0.6776554777685118
+    },
+    {
+      "element": 17,
+      "name": "Merino",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 5.6,
+      "expected_points": 1.2608862380293675,
+      "points_per_million": 0.2251582567909585,
+      "appearance_probability": 0.6664156118570677
+    },
+    {
+      "element": 313,
+      "name": "Clarke",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 5.2,
+      "expected_points": 1.2437424724846358,
+      "points_per_million": 0.2391812447085838,
+      "appearance_probability": 0.8343487996231888
+    },
+    {
+      "element": 399,
+      "name": "Cherki",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 7.4,
+      "expected_points": 1.2286131867347456,
+      "points_per_million": 0.16602880901820885,
+      "appearance_probability": 0.5771815211776785
+    },
+    {
+      "element": 488,
+      "name": "I.Sangar\u00e9",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 4.6,
+      "expected_points": 1.2238332824944032,
+      "points_per_million": 0.26605071358573984,
+      "appearance_probability": 0.8631942683208375
+    },
+    {
+      "element": 258,
+      "name": "Castagne",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.5,
+      "expected_points": 1.2153853260938383,
+      "points_per_million": 0.27008562802085295,
+      "appearance_probability": 0.7167461214320477
+    },
+    {
+      "element": 77,
+      "name": "Adli",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 4.8,
+      "expected_points": 1.2056645445466454,
+      "points_per_million": 0.2511801134472178,
+      "appearance_probability": 0.67668194689545
+    },
+    {
+      "element": 617,
+      "name": "Cho",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 1.1584801372471714,
+      "points_per_million": 0.23169602744943427,
+      "appearance_probability": 0.6998843393241475
+    },
+    {
+      "element": 562,
+      "name": "Maeda",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 5.1,
+      "expected_points": 1.157169512806586,
+      "points_per_million": 0.22689598290325216,
+      "appearance_probability": 0.40110194420250445
+    },
+    {
+      "element": 222,
+      "name": "Strand Larsen",
+      "position": "FWD",
+      "team": "CRY",
+      "price_millions": 5.9,
+      "expected_points": 1.1474372013554421,
+      "points_per_million": 0.19448088158566815,
+      "appearance_probability": 0.4672044522731451
+    },
+    {
+      "element": 599,
+      "name": "Cherif",
+      "position": "FWD",
+      "team": "COV",
+      "price_millions": 5.0,
+      "expected_points": 1.109331183599393,
+      "points_per_million": 0.22186623671987862,
+      "appearance_probability": 0.8022444733341526
+    },
+    {
+      "element": 543,
+      "name": "Diarra",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 5.3,
+      "expected_points": 1.1043247739111306,
+      "points_per_million": 0.20836316488889256,
+      "appearance_probability": 0.42762529811195205
+    },
+    {
+      "element": 336,
+      "name": "Okafor",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 5.6,
+      "expected_points": 1.0967200033951763,
+      "points_per_million": 0.19584285774913862,
+      "appearance_probability": 0.293105264964752
+    },
+    {
+      "element": 130,
+      "name": "Wieffer",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.8,
+      "expected_points": 1.0874190732453208,
+      "points_per_million": 0.22654564025944185,
+      "appearance_probability": 0.4367625853530835
+    },
+    {
+      "element": 514,
+      "name": "Tel",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.6,
+      "expected_points": 1.0774073523672358,
+      "points_per_million": 0.19239417006557785,
+      "appearance_probability": 0.42811869356323934
+    },
+    {
+      "element": 263,
+      "name": "Kevin",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.1,
+      "expected_points": 1.0672555067734795,
+      "points_per_million": 0.20926578564185874,
+      "appearance_probability": 0.5623525165481676
+    },
+    {
+      "element": 431,
+      "name": "Amad",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.6,
+      "expected_points": 1.0541428220459406,
+      "points_per_million": 0.18823978965106083,
+      "appearance_probability": 0.5929140923277892
+    },
+    {
+      "element": 541,
+      "name": "Meunier",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.4,
+      "expected_points": 1.048601292538171,
+      "points_per_million": 0.238318475576857,
+      "appearance_probability": 0.3564727797772269
+    },
+    {
+      "element": 102,
+      "name": "Yarmoliuk",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 4.6,
+      "expected_points": 1.039837118161952,
+      "points_per_million": 0.2260515474265113,
+      "appearance_probability": 0.7546751914676103
+    },
+    {
+      "element": 184,
+      "name": "Grimes",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.7,
+      "expected_points": 1.0398304344591465,
+      "points_per_million": 0.22124051797003116,
+      "appearance_probability": 0.5378073843106297
+    },
+    {
+      "element": 241,
+      "name": "McNeil",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.2,
+      "expected_points": 1.012151616631197,
+      "points_per_million": 0.19464454165984557,
+      "appearance_probability": 0.9439591744551802
+    },
+    {
+      "element": 570,
+      "name": "Palacios",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.2,
+      "expected_points": 0.9819480066460895,
+      "points_per_million": 0.18883615512424798,
+      "appearance_probability": 0.6568639409913467
+    },
+    {
+      "element": 416,
+      "name": "De Ligt",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.9,
+      "expected_points": 0.9617006171192334,
+      "points_per_million": 0.19626543206514965,
+      "appearance_probability": 0.2673182293773173
+    },
+    {
+      "element": 33,
+      "name": "Mings",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.4,
+      "expected_points": 0.956045740323727,
+      "points_per_million": 0.21728312280084702,
+      "appearance_probability": 0.3724412438000952
+    },
+    {
+      "element": 101,
+      "name": "Henderson",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 4.9,
+      "expected_points": 0.9493289398395529,
+      "points_per_million": 0.19374059996725568,
+      "appearance_probability": 0.5876641497588163
+    },
+    {
+      "element": 176,
+      "name": "Dasilva",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 4.0,
+      "expected_points": 0.9463439442675293,
+      "points_per_million": 0.23658598606688233,
+      "appearance_probability": 0.521594870401849
+    },
+    {
+      "element": 165,
+      "name": "Jo\u00e3o Pedro",
+      "position": "FWD",
+      "team": "CHE",
+      "price_millions": 7.5,
+      "expected_points": 0.9376311033843248,
+      "points_per_million": 0.1250174804512433,
+      "appearance_probability": 0.3684195971186674
+    },
+    {
+      "element": 359,
+      "name": "Gomez",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 4.9,
+      "expected_points": 0.9320860252964166,
+      "points_per_million": 0.1902216378155952,
+      "appearance_probability": 0.5097849700046427
+    },
+    {
+      "element": 421,
+      "name": "Heaven",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.2,
+      "expected_points": 0.9238879968254,
+      "points_per_million": 0.21997333257747617,
+      "appearance_probability": 0.49191615844161946
+    },
+    {
+      "element": 632,
+      "name": "Ansah",
+      "position": "FWD",
+      "team": "HUL",
+      "price_millions": 4.9,
+      "expected_points": 0.9129631337396775,
+      "points_per_million": 0.18631900688564845,
+      "appearance_probability": 0.6598242895920243
+    },
+    {
+      "element": 369,
+      "name": "Ngumoha",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 5.7,
+      "expected_points": 0.9114733926564655,
+      "points_per_million": 0.15990761274674833,
+      "appearance_probability": 0.7645119651945819
+    },
+    {
+      "element": 357,
+      "name": "Frimpong",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 5.1,
+      "expected_points": 0.9091348069443012,
+      "points_per_million": 0.17826172685182376,
+      "appearance_probability": 0.6854399684760969
+    },
+    {
+      "element": 422,
+      "name": "Mazraoui",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.3,
+      "expected_points": 0.9064099459518589,
+      "points_per_million": 0.21079301068647882,
+      "appearance_probability": 0.3591913532447181
+    },
+    {
+      "element": 542,
+      "name": "E.Le F\u00e9e",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 5.6,
+      "expected_points": 0.8950272933197256,
+      "points_per_million": 0.15982630237852244,
+      "appearance_probability": 0.17262948007061793
+    },
+    {
+      "element": 122,
+      "name": "Minteh",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.8,
+      "expected_points": 0.8776443706736571,
+      "points_per_million": 0.151317994943734,
+      "appearance_probability": 0.6271756699099809
+    },
+    {
+      "element": 145,
+      "name": "Fofana",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 5.0,
+      "expected_points": 0.8540106258629581,
+      "points_per_million": 0.1708021251725916,
+      "appearance_probability": 0.2949727554952701
+    },
+    {
+      "element": 42,
+      "name": "Guessand",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 5.3,
+      "expected_points": 0.846438153733724,
+      "points_per_million": 0.15970531202523094,
+      "appearance_probability": 0.40121819628627875
+    },
+    {
+      "element": 569,
+      "name": "Gonzalo",
+      "position": "FWD",
+      "team": "FUL",
+      "price_millions": 5.6,
+      "expected_points": 0.8396429455913801,
+      "points_per_million": 0.14993624028417502,
+      "appearance_probability": 0.6419895788455786
+    },
+    {
+      "element": 19,
+      "name": "Zubimendi",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 5.2,
+      "expected_points": 0.834878883376059,
+      "points_per_million": 0.16055363141847287,
+      "appearance_probability": 0.34169452869548184
+    },
+    {
+      "element": 266,
+      "name": "Cairney",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.9,
+      "expected_points": 0.832876697417461,
+      "points_per_million": 0.16997483620764509,
+      "appearance_probability": 0.8095815698703325
+    },
+    {
+      "element": 253,
+      "name": "Andersen",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 5.0,
+      "expected_points": 0.824856594052961,
+      "points_per_million": 0.16497131881059218,
+      "appearance_probability": 0.49353352520171373
+    },
+    {
+      "element": 329,
+      "name": "Rodon",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.2,
+      "expected_points": 0.8161030473693638,
+      "points_per_million": 0.19431024937365804,
+      "appearance_probability": 0.3308611198935017
+    },
+    {
+      "element": 398,
+      "name": "Foden",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 6.7,
+      "expected_points": 0.8154320473776777,
+      "points_per_million": 0.1217062757280116,
+      "appearance_probability": 0.613176929246669
+    },
+    {
+      "element": 120,
+      "name": "Svoboda",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.0,
+      "expected_points": 0.8146050727552783,
+      "points_per_million": 0.16292101455105565,
+      "appearance_probability": 0.375600213063357
+    },
+    {
+      "element": 97,
+      "name": "Jensen",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.4,
+      "expected_points": 0.8023705773502559,
+      "points_per_million": 0.14858714395375108,
+      "appearance_probability": 0.8884997448433711
+    },
+    {
+      "element": 242,
+      "name": "George",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 5.5,
+      "expected_points": 0.7950853723641251,
+      "points_per_million": 0.1445609767934773,
+      "appearance_probability": 0.7695401938516174
+    },
+    {
+      "element": 521,
+      "name": "Kulusevski",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 6.5,
+      "expected_points": 0.7928238536149256,
+      "points_per_million": 0.12197290055614239,
+      "appearance_probability": 0.7893161412101612
+    },
+    {
+      "element": 478,
+      "name": "Netz",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 4.4,
+      "expected_points": 0.7920673879195298,
+      "points_per_million": 0.18001531543625676,
+      "appearance_probability": 0.3599525784824312
+    },
+    {
+      "element": 519,
+      "name": "Gallagher",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.2,
+      "expected_points": 0.7693847398216892,
+      "points_per_million": 0.1479586038118633,
+      "appearance_probability": 0.4926365727620041
+    },
+    {
+      "element": 486,
+      "name": "McAtee",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 5.5,
+      "expected_points": 0.7545875598661489,
+      "points_per_million": 0.13719773815748162,
+      "appearance_probability": 0.16401604179001272
+    },
+    {
+      "element": 255,
+      "name": "J.Cuenca",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.4,
+      "expected_points": 0.7522473293561143,
+      "points_per_million": 0.1709653021263896,
+      "appearance_probability": 0.22451017853813685
+    },
+    {
+      "element": 506,
+      "name": "Udogie",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 4.4,
+      "expected_points": 0.7427050525005157,
+      "points_per_million": 0.16879660284102627,
+      "appearance_probability": 0.6704822158550952
+    },
+    {
+      "element": 356,
+      "name": "Virgil",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 6.4,
+      "expected_points": 0.7322834940419147,
+      "points_per_million": 0.11441929594404918,
+      "appearance_probability": 0.17041092063748003
+    },
+    {
+      "element": 585,
+      "name": "Herrington",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 0.7308164393886805,
+      "points_per_million": 0.18738883061248218,
+      "appearance_probability": 0.5220450971694209
+    },
+    {
+      "element": 482,
+      "name": "Hudson-Odoi",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 5.7,
+      "expected_points": 0.7219996670790538,
+      "points_per_million": 0.12666660825948312,
+      "appearance_probability": 0.5988101377126211
+    },
+    {
+      "element": 318,
+      "name": "Philogene",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 5.3,
+      "expected_points": 0.7113189339987717,
+      "points_per_million": 0.13421111962240975,
+      "appearance_probability": 0.41050344673920636
+    },
+    {
+      "element": 582,
+      "name": "Madjo",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 5.3,
+      "expected_points": 0.7063720044684236,
+      "points_per_million": 0.1332777366921554,
+      "appearance_probability": 0.4831257159828047
+    },
+    {
+      "element": 75,
+      "name": "Christie",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 5.0,
+      "expected_points": 0.6997175329555786,
+      "points_per_million": 0.1399435065911157,
+      "appearance_probability": 0.6814554672605181
+    },
+    {
+      "element": 182,
+      "name": "Amenda",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.8,
+      "expected_points": 0.6806344831040351,
+      "points_per_million": 0.1791143376589566,
+      "appearance_probability": 0.22761185170391482
+    },
+    {
+      "element": 535,
+      "name": "Alderete",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.8,
+      "expected_points": 0.66826445549239,
+      "points_per_million": 0.1392217615609146,
+      "appearance_probability": 0.15813743287046458
+    },
+    {
+      "element": 635,
+      "name": "Larsson",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.0,
+      "expected_points": 0.6467930862525126,
+      "points_per_million": 0.12935861725050252,
+      "appearance_probability": 0.5061410348515524
+    },
+    {
+      "element": 442,
+      "name": "Pope",
+      "position": "GK",
+      "team": "NEW",
+      "price_millions": 4.8,
+      "expected_points": 0.6451929697356594,
+      "points_per_million": 0.13441520202826238,
+      "appearance_probability": 0.14114865905604984
+    },
+    {
+      "element": 520,
+      "name": "Bergvall",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.3,
+      "expected_points": 0.635565611602316,
+      "points_per_million": 0.11991803992496528,
+      "appearance_probability": 0.5734528155159245
+    },
+    {
+      "element": 641,
+      "name": "Bard",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.5,
+      "expected_points": 0.6310563190824119,
+      "points_per_million": 0.1402347375738693,
+      "appearance_probability": 0.49802470120691916
+    },
+    {
+      "element": 575,
+      "name": "Yirenkyi",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.6,
+      "expected_points": 0.6284876857224568,
+      "points_per_million": 0.1366277577657515,
+      "appearance_probability": 0.3904299109015498
+    },
+    {
+      "element": 244,
+      "name": "Armstrong",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 5.0,
+      "expected_points": 0.6273342787888967,
+      "points_per_million": 0.12546685575777933,
+      "appearance_probability": 0.7872817193484962
+    },
+    {
+      "element": 568,
+      "name": "Barco",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 5.3,
+      "expected_points": 0.6217737644165438,
+      "points_per_million": 0.11731580460689506,
+      "appearance_probability": 0.5094444136174439
+    },
+    {
+      "element": 588,
+      "name": "Khalaili",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.9,
+      "expected_points": 0.6176123778826079,
+      "points_per_million": 0.12604334242502202,
+      "appearance_probability": 0.7960627113382278
+    },
+    {
+      "element": 186,
+      "name": "Mason-Clark",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.2,
+      "expected_points": 0.6065835119580301,
+      "points_per_million": 0.11665067537654424,
+      "appearance_probability": 0.5613083749756408
+    },
+    {
+      "element": 262,
+      "name": "Smith Rowe",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.2,
+      "expected_points": 0.6020947723349106,
+      "points_per_million": 0.11578745621825204,
+      "appearance_probability": 0.1985124438459944
+    },
+    {
+      "element": 668,
+      "name": "Tutierov",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.6,
+      "expected_points": 0.5966565531012172,
+      "points_per_million": 0.12970794632635158,
+      "appearance_probability": 0.3110646826065067
+    },
+    {
+      "element": 574,
+      "name": "Hjert\u00f8-Dahl",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.7,
+      "expected_points": 0.596221811590227,
+      "points_per_million": 0.12685570459366532,
+      "appearance_probability": 0.40003416871265884
+    },
+    {
+      "element": 645,
+      "name": "Mouzakitis",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 0.5764005724558354,
+      "points_per_million": 0.11528011449116708,
+      "appearance_probability": 0.2713129107527189
+    },
+    {
+      "element": 620,
+      "name": "Diouf",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.4,
+      "expected_points": 0.5694715323350631,
+      "points_per_million": 0.12942534825796886,
+      "appearance_probability": 0.9595391426193897
+    },
+    {
+      "element": 204,
+      "name": "Mitchell",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.2,
+      "expected_points": 0.5688877413222146,
+      "points_per_million": 0.1354494622195749,
+      "appearance_probability": 0.24025010317556802
+    },
+    {
+      "element": 62,
+      "name": "Diakit\u00e9",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.9,
+      "expected_points": 0.5644527376150141,
+      "points_per_million": 0.11519443624796206,
+      "appearance_probability": 0.4103910489958376
+    },
+    {
+      "element": 320,
+      "name": "Akpom",
+      "position": "FWD",
+      "team": "IPS",
+      "price_millions": 4.9,
+      "expected_points": 0.5611181143749269,
+      "points_per_million": 0.1145139008928422,
+      "appearance_probability": 0.35935891636061845
+    },
+    {
+      "element": 381,
+      "name": "Koumas",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 4.9,
+      "expected_points": 0.5566933041788316,
+      "points_per_million": 0.11361087840384317,
+      "appearance_probability": 0.6315756978097726
+    },
+    {
+      "element": 559,
+      "name": "Bamba",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.7,
+      "expected_points": 0.5517042144295227,
+      "points_per_million": 0.11738387541053673,
+      "appearance_probability": 0.6312901289446654
+    },
+    {
+      "element": 335,
+      "name": "Stach",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 5.9,
+      "expected_points": 0.5490169154332956,
+      "points_per_million": 0.09305371448021958,
+      "appearance_probability": 0.3772408912657859
+    },
+    {
+      "element": 447,
+      "name": "Botman",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 5.0,
+      "expected_points": 0.5442937162412709,
+      "points_per_million": 0.10885874324825418,
+      "appearance_probability": 0.43648880634938353
+    },
+    {
+      "element": 309,
+      "name": "N\u00fa\u00f1ez",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.7,
+      "expected_points": 0.540051212852442,
+      "points_per_million": 0.11490451337285998,
+      "appearance_probability": 0.3830919266865439
+    },
+    {
+      "element": 593,
+      "name": "Dedi\u0107",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.3,
+      "expected_points": 0.5368575948170818,
+      "points_per_million": 0.12485060344583299,
+      "appearance_probability": 0.36471791159244016
+    },
+    {
+      "element": 347,
+      "name": "Nmecha",
+      "position": "FWD",
+      "team": "LEE",
+      "price_millions": 5.2,
+      "expected_points": 0.5368257779015014,
+      "points_per_million": 0.1032357265195195,
+      "appearance_probability": 0.7888458332203753
+    },
+    {
+      "element": 7,
+      "name": "Lewis-Skelly",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 5.2,
+      "expected_points": 0.5329742133813814,
+      "points_per_million": 0.10249504103488104,
+      "appearance_probability": 0.6592770493088265
+    },
+    {
+      "element": 324,
+      "name": "Mehmeti",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.7,
+      "expected_points": 0.5275533655117695,
+      "points_per_million": 0.11224539691739775,
+      "appearance_probability": 0.24023478382940106
+    },
+    {
+      "element": 100,
+      "name": "Carvalho",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.0,
+      "expected_points": 0.5258233831440026,
+      "points_per_million": 0.10516467662880051,
+      "appearance_probability": 0.5991718073973489
+    },
+    {
+      "element": 303,
+      "name": "Kipr\u00e9",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.8,
+      "expected_points": 0.5090155239394043,
+      "points_per_million": 0.1339514536682643,
+      "appearance_probability": 0.3601473907829096
+    },
+    {
+      "element": 628,
+      "name": "Allan",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 6.0,
+      "expected_points": 0.5019111500653964,
+      "points_per_million": 0.08365185834423274,
+      "appearance_probability": 0.22689459029469733
+    },
+    {
+      "element": 81,
+      "name": "Rodr\u00edguez",
+      "position": "FWD",
+      "team": "BOU",
+      "price_millions": 6.0,
+      "expected_points": 0.4998159916943979,
+      "points_per_million": 0.08330266528239964,
+      "appearance_probability": 0.365941749256014
+    },
+    {
+      "element": 285,
+      "name": "McNair",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 0.49952774657946525,
+      "points_per_million": 0.12808403758447828,
+      "appearance_probability": 0.3791879543122781
+    },
+    {
+      "element": 364,
+      "name": "Tsimikas",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 4.8,
+      "expected_points": 0.48749411077041926,
+      "points_per_million": 0.10156127307717068,
+      "appearance_probability": 0.16903560806040288
+    },
+    {
+      "element": 327,
+      "name": "Bijol",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.9,
+      "expected_points": 0.4870008000371252,
+      "points_per_million": 0.0993879183749235,
+      "appearance_probability": 0.30037551987170413
+    },
+    {
+      "element": 435,
+      "name": "Lacey",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.9,
+      "expected_points": 0.4763287925295067,
+      "points_per_million": 0.097209957659083,
+      "appearance_probability": 0.46200062545081944
+    },
+    {
+      "element": 614,
+      "name": "Hadjam",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.5,
+      "expected_points": 0.47374804291370787,
+      "points_per_million": 0.10527734286971285,
+      "appearance_probability": 0.4990479060370764
+    },
+    {
+      "element": 498,
+      "name": "Senesi",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 5.6,
+      "expected_points": 0.4459270934419956,
+      "points_per_million": 0.07962983811464208,
+      "appearance_probability": 0.4363189115643779
+    },
+    {
+      "element": 646,
+      "name": "Fofana",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 5.3,
+      "expected_points": 0.4383682205122982,
+      "points_per_million": 0.08271098500232041,
+      "appearance_probability": 0.3787835555202276
+    },
+    {
+      "element": 419,
+      "name": "Martinez",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.8,
+      "expected_points": 0.43380743401621197,
+      "points_per_million": 0.0903765487533775,
+      "appearance_probability": 0.19298242370373506
+    },
+    {
+      "element": 344,
+      "name": "Gruev",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 5.0,
+      "expected_points": 0.4323142410264698,
+      "points_per_million": 0.08646284820529396,
+      "appearance_probability": 0.2707207241655482
+    },
+    {
+      "element": 104,
+      "name": "Onyeka",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.7,
+      "expected_points": 0.4273203828253166,
+      "points_per_million": 0.09091923038836523,
+      "appearance_probability": 0.5569604263263672
+    },
+    {
+      "element": 243,
+      "name": "Alcaraz",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 4.7,
+      "expected_points": 0.42541869878761523,
+      "points_per_million": 0.09051461676332238,
+      "appearance_probability": 0.5140351159793856
+    },
+    {
+      "element": 292,
+      "name": "\u00d6m\u00fcr",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.8,
+      "expected_points": 0.4225125354281205,
+      "points_per_million": 0.08802344488085845,
+      "appearance_probability": 0.11898226761180881
+    },
+    {
+      "element": 71,
+      "name": "Cook",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 4.8,
+      "expected_points": 0.42027120312516214,
+      "points_per_million": 0.08755650065107545,
+      "appearance_probability": 0.3691207213597169
+    },
+    {
+      "element": 446,
+      "name": "Sch\u00e4r",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.8,
+      "expected_points": 0.42003175843979024,
+      "points_per_million": 0.08750661634162298,
+      "appearance_probability": 0.10782764935499191
+    },
+    {
+      "element": 652,
+      "name": "Azeez",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.5,
+      "expected_points": 0.4178241777017669,
+      "points_per_million": 0.07596803230941217,
+      "appearance_probability": 0.23987423690135629
+    },
+    {
+      "element": 20,
+      "name": "Dowman",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 5.2,
+      "expected_points": 0.4178202516675493,
+      "points_per_million": 0.08035004839760564,
+      "appearance_probability": 0.47550263189524333
+    },
+    {
+      "element": 636,
+      "name": "\u00c1ngel",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.0,
+      "expected_points": 0.4071780065594022,
+      "points_per_million": 0.08143560131188043,
+      "appearance_probability": 0.36328389199440947
+    },
+    {
+      "element": 649,
+      "name": "Maitland-Niles",
+      "position": "DEF",
+      "team": "EVE",
+      "price_millions": 4.3,
+      "expected_points": 0.4071346170144591,
+      "points_per_million": 0.09468246907313002,
+      "appearance_probability": 0.20231644684043643
+    },
+    {
+      "element": 461,
+      "name": "Tour\u00e9",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 5.6,
+      "expected_points": 0.4009910866647526,
+      "points_per_million": 0.0716055511901344,
+      "appearance_probability": 0.23640633749958445
+    },
+    {
+      "element": 600,
+      "name": "Osman",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 4.9,
+      "expected_points": 0.39681551677000243,
+      "points_per_million": 0.08098275852449029,
+      "appearance_probability": 0.35865523843775865
+    },
+    {
+      "element": 46,
+      "name": "Barkley",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.8,
+      "expected_points": 0.3965336321154497,
+      "points_per_million": 0.08261117335738535,
+      "appearance_probability": 0.48670585647103337
+    },
+    {
+      "element": 343,
+      "name": "James",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 4.9,
+      "expected_points": 0.38987741156100164,
+      "points_per_million": 0.0795668186859187,
+      "appearance_probability": 0.3631355681451109
+    },
+    {
+      "element": 164,
+      "name": "Quenda",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 5.2,
+      "expected_points": 0.38743964590102703,
+      "points_per_million": 0.07450762421173597,
+      "appearance_probability": 0.21987129999974883
+    },
+    {
+      "element": 209,
+      "name": "Johnson",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 5.7,
+      "expected_points": 0.38281566588717963,
+      "points_per_million": 0.06716064313810169,
+      "appearance_probability": 0.7870734192578589
+    },
+    {
+      "element": 637,
+      "name": "Vaz",
+      "position": "FWD",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 0.377887234623731,
+      "points_per_million": 0.0755774469247462,
+      "appearance_probability": 0.09257186930262103
+    },
+    {
+      "element": 195,
+      "name": "Simms",
+      "position": "FWD",
+      "team": "COV",
+      "price_millions": 4.7,
+      "expected_points": 0.3704462822362545,
+      "points_per_million": 0.07881835792260733,
+      "appearance_probability": 0.21897930646891048
+    },
+    {
+      "element": 274,
+      "name": "Butland",
+      "position": "GK",
+      "team": "HUL",
+      "price_millions": 4.4,
+      "expected_points": 0.36851672703284694,
+      "points_per_million": 0.0837538015983743,
+      "appearance_probability": 0.07188394540221667
+    },
+    {
+      "element": 35,
+      "name": "Bogarde",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.8,
+      "expected_points": 0.3605263442311714,
+      "points_per_million": 0.07510965504816071,
+      "appearance_probability": 0.10692046780185364
+    },
+    {
+      "element": 74,
+      "name": "Brooks",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 4.9,
+      "expected_points": 0.35279655230489143,
+      "points_per_million": 0.07199929638875335,
+      "appearance_probability": 0.8127739743043438
+    },
+    {
+      "element": 284,
+      "name": "McCarthy",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.0,
+      "expected_points": 0.3434084397676172,
+      "points_per_million": 0.0858521099419043,
+      "appearance_probability": 0.0977708507830328
+    },
+    {
+      "element": 312,
+      "name": "Taylor",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.4,
+      "expected_points": 0.3433065748871039,
+      "points_per_million": 0.07802422156525088,
+      "appearance_probability": 0.08481717671273836
+    },
+    {
+      "element": 684,
+      "name": "Munro",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.0,
+      "expected_points": 0.34187307130421796,
+      "points_per_million": 0.08546826782605449,
+      "appearance_probability": 0.1026247851062212
+    },
+    {
+      "element": 212,
+      "name": "Hughes",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.2,
+      "expected_points": 0.34123056015515535,
+      "points_per_million": 0.08124537146551318,
+      "appearance_probability": 0.2593566499536787
+    },
+    {
+      "element": 294,
+      "name": "Zambrano",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.4,
+      "expected_points": 0.34035198069849404,
+      "points_per_million": 0.07735272288602137,
+      "appearance_probability": 0.1007430416035965
+    },
+    {
+      "element": 172,
+      "name": "Wilson",
+      "position": "GK",
+      "team": "COV",
+      "price_millions": 4.3,
+      "expected_points": 0.33884676387809665,
+      "points_per_million": 0.0788015729949062,
+      "appearance_probability": 0.0645031077747112
+    },
+    {
+      "element": 462,
+      "name": "Steur",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.6,
+      "expected_points": 0.33597439693378184,
+      "points_per_million": 0.0730379123769091,
+      "appearance_probability": 0.056727641270239604
+    },
+    {
+      "element": 626,
+      "name": "Zepa",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.4,
+      "expected_points": 0.32766045740395444,
+      "points_per_million": 0.074468285773626,
+      "appearance_probability": 0.3425795164939858
+    },
+    {
+      "element": 278,
+      "name": "Hughes",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 0.3242808261519066,
+      "points_per_million": 0.08314892978254015,
+      "appearance_probability": 0.09347366859799237
+    },
+    {
+      "element": 178,
+      "name": "Bidwell",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 0.32327654258175775,
+      "points_per_million": 0.08289142117480969,
+      "appearance_probability": 0.08883628906598649
+    },
+    {
+      "element": 199,
+      "name": "Benitez",
+      "position": "GK",
+      "team": "CRY",
+      "price_millions": 4.4,
+      "expected_points": 0.32308704084655565,
+      "points_per_million": 0.07342887291967173,
+      "appearance_probability": 0.07891385117309638
+    },
+    {
+      "element": 179,
+      "name": "Latibeaudiere",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 0.3225597431525299,
+      "points_per_million": 0.08270762644936663,
+      "appearance_probability": 0.08883628906598649
+    },
+    {
+      "element": 288,
+      "name": "Dowell",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.3,
+      "expected_points": 0.32145949755350534,
+      "points_per_million": 0.07475802268686171,
+      "appearance_probability": 0.096382218644393
+    },
+    {
+      "element": 177,
+      "name": "Kesler-Hayden",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 0.32113563832624936,
+      "points_per_million": 0.08234247136570497,
+      "appearance_probability": 0.08883628906598649
+    },
+    {
+      "element": 158,
+      "name": "Gittens",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 5.8,
+      "expected_points": 0.32005176185513456,
+      "points_per_million": 0.055181338250885274,
+      "appearance_probability": 0.0685312897046721
+    },
+    {
+      "element": 11,
+      "name": "Mosquera",
+      "position": "DEF",
+      "team": "ARS",
+      "price_millions": 5.0,
+      "expected_points": 0.31923853221986725,
+      "points_per_million": 0.06384770644397345,
+      "appearance_probability": 0.09504534558488029
+    },
+    {
+      "element": 594,
+      "name": "David",
+      "position": "FWD",
+      "team": "BHA",
+      "price_millions": 5.9,
+      "expected_points": 0.3051938509911311,
+      "points_per_million": 0.051727771354429,
+      "appearance_probability": 0.08094125292434647
+    },
+    {
+      "element": 189,
+      "name": "Shepherd",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.2,
+      "expected_points": 0.30296901429122697,
+      "points_per_million": 0.07213547959314927,
+      "appearance_probability": 0.08751546456230545
+    },
+    {
+      "element": 323,
+      "name": "McAteer",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.2,
+      "expected_points": 0.2989392961264923,
+      "points_per_million": 0.07117602288726006,
+      "appearance_probability": 0.07698645055430761
+    },
+    {
+      "element": 487,
+      "name": "Dominguez",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 4.7,
+      "expected_points": 0.2961774462190982,
+      "points_per_million": 0.06301647791895706,
+      "appearance_probability": 0.0881324418139604
+    },
+    {
+      "element": 493,
+      "name": "Kalimuendo",
+      "position": "FWD",
+      "team": "NFO",
+      "price_millions": 5.3,
+      "expected_points": 0.29560442152606103,
+      "points_per_million": 0.05577441915586057,
+      "appearance_probability": 0.18424560282899652
+    },
+    {
+      "element": 224,
+      "name": "Nketiah",
+      "position": "FWD",
+      "team": "CRY",
+      "price_millions": 5.3,
+      "expected_points": 0.2946110046809258,
+      "points_per_million": 0.05558698201526902,
+      "appearance_probability": 0.3152815351041752
+    },
+    {
+      "element": 200,
+      "name": "Lacroix",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 5.8,
+      "expected_points": 0.29298917217657705,
+      "points_per_million": 0.05051537451320294,
+      "appearance_probability": 0.07413702353947843
+    },
+    {
+      "element": 595,
+      "name": "Gozo",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.8,
+      "expected_points": 0.2866784358591847,
+      "points_per_million": 0.059724674137330146,
+      "appearance_probability": 0.20870382249267166
+    },
+    {
+      "element": 686,
+      "name": "Benetton",
+      "position": "GK",
+      "team": "CRY",
+      "price_millions": 4.0,
+      "expected_points": 0.2797428688652283,
+      "points_per_million": 0.06993571721630708,
+      "appearance_probability": 0.06480604418070297
+    },
+    {
+      "element": 680,
+      "name": "Casey",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.5,
+      "expected_points": 0.2777447294602775,
+      "points_per_million": 0.06172105099117278,
+      "appearance_probability": 0.1050083235543406
+    },
+    {
+      "element": 473,
+      "name": "Aina",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 4.0,
+      "expected_points": 0.27649515301802285,
+      "points_per_million": 0.06912378825450571,
+      "appearance_probability": 0.09282178977984076
+    },
+    {
+      "element": 273,
+      "name": "Phillips",
+      "position": "GK",
+      "team": "HUL",
+      "price_millions": 3.9,
+      "expected_points": 0.27139143938134896,
+      "points_per_million": 0.06958754855932024,
+      "appearance_probability": 0.05526472067285141
+    },
+    {
+      "element": 611,
+      "name": "Wan-Bissaka",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.5,
+      "expected_points": 0.26435321334996886,
+      "points_per_million": 0.058745158522215304,
+      "appearance_probability": 0.22259791004171484
+    },
+    {
+      "element": 612,
+      "name": "Methalie",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.5,
+      "expected_points": 0.2595795627293675,
+      "points_per_million": 0.05768434727319278,
+      "appearance_probability": 0.21727278552689588
+    },
+    {
+      "element": 63,
+      "name": "Milosavljevi\u0107",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.9,
+      "expected_points": 0.25799291122154844,
+      "points_per_million": 0.05265161453500988,
+      "appearance_probability": 0.07416828182365665
+    },
+    {
+      "element": 648,
+      "name": "Bahoya",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 4.8,
+      "expected_points": 0.2573951137803876,
+      "points_per_million": 0.05362398203758075,
+      "appearance_probability": 0.1583833290208444
+    },
+    {
+      "element": 683,
+      "name": "Armer",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.0,
+      "expected_points": 0.25640480347816347,
+      "points_per_million": 0.06410120086954087,
+      "appearance_probability": 0.0769685888296659
+    },
+    {
+      "element": 56,
+      "name": "Abraham",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 5.5,
+      "expected_points": 0.25010935217352526,
+      "points_per_million": 0.04547442766791368,
+      "appearance_probability": 0.0627400490130034
+    },
+    {
+      "element": 301,
+      "name": "Palmer",
+      "position": "GK",
+      "team": "IPS",
+      "price_millions": 3.9,
+      "expected_points": 0.2499115563262791,
+      "points_per_million": 0.06407988623750746,
+      "appearance_probability": 0.04478746832678473
+    },
+    {
+      "element": 302,
+      "name": "Button",
+      "position": "GK",
+      "team": "IPS",
+      "price_millions": 3.9,
+      "expected_points": 0.2499115563262791,
+      "points_per_million": 0.06407988623750746,
+      "appearance_probability": 0.04478746832678473
+    },
+    {
+      "element": 550,
+      "name": "Jocelin.T",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.9,
+      "expected_points": 0.24390681404386408,
+      "points_per_million": 0.04977690082527838,
+      "appearance_probability": 0.31989914936298136
+    },
+    {
+      "element": 321,
+      "name": "Walle Egeli",
+      "position": "FWD",
+      "team": "IPS",
+      "price_millions": 4.3,
+      "expected_points": 0.2394974234560848,
+      "points_per_million": 0.0556970752223453,
+      "appearance_probability": 0.053717514394185505
+    },
+    {
+      "element": 672,
+      "name": "Ciss\u00e9",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.5,
+      "expected_points": 0.23609392109506594,
+      "points_per_million": 0.05246531579890354,
+      "appearance_probability": 0.06477947363986118
+    },
+    {
+      "element": 378,
+      "name": "McConnell",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 4.3,
+      "expected_points": 0.23507816924421454,
+      "points_per_million": 0.054669341684701056,
+      "appearance_probability": 0.3012483855428257
+    },
+    {
+      "element": 392,
+      "name": "A\u00eft-Nouri",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 5.1,
+      "expected_points": 0.2345352258435406,
+      "points_per_million": 0.04598729918500797,
+      "appearance_probability": 0.05852283237256322
+    },
+    {
+      "element": 351,
+      "name": "Mamardashvili",
+      "position": "GK",
+      "team": "LIV",
+      "price_millions": 4.8,
+      "expected_points": 0.22288344174161276,
+      "points_per_million": 0.046434050362835995,
+      "appearance_probability": 0.04965531756644675
+    },
+    {
+      "element": 651,
+      "name": "J.Angulo",
+      "position": "FWD",
+      "team": "SUN",
+      "price_millions": 4.4,
+      "expected_points": 0.2182187629347695,
+      "points_per_million": 0.04959517339426579,
+      "appearance_probability": 0.18105748514503578
+    },
+    {
+      "element": 679,
+      "name": "McDonnell",
+      "position": "MID",
+      "team": "NFO",
+      "price_millions": 4.5,
+      "expected_points": 0.215186316828685,
+      "points_per_million": 0.04781918151748556,
+      "appearance_probability": 0.08463878784178938
+    },
+    {
+      "element": 72,
+      "name": "Gannon-Doak",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 4.7,
+      "expected_points": 0.21257035119855072,
+      "points_per_million": 0.04522773429756398,
+      "appearance_probability": 0.32135936617283184
+    },
+    {
+      "element": 117,
+      "name": "Coppola",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.5,
+      "expected_points": 0.21189265433533255,
+      "points_per_million": 0.04708725651896279,
+      "appearance_probability": 0.0633516680227838
+    },
+    {
+      "element": 370,
+      "name": "Chiesa",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 5.3,
+      "expected_points": 0.20529837089698197,
+      "points_per_million": 0.03873554167867584,
+      "appearance_probability": 0.06848221944019137
+    },
+    {
+      "element": 340,
+      "name": "Gelhardt",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 0.20172473267723445,
+      "points_per_million": 0.04034494653544689,
+      "appearance_probability": 0.19872184838594667
+    },
+    {
+      "element": 678,
+      "name": "Chambers",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 4.0,
+      "expected_points": 0.19716695391414307,
+      "points_per_million": 0.04929173847853577,
+      "appearance_probability": 0.06150041598592944
+    },
+    {
+      "element": 681,
+      "name": "Bernardinho C\u00e1",
+      "position": "FWD",
+      "team": "NEW",
+      "price_millions": 4.5,
+      "expected_points": 0.19698616481736023,
+      "points_per_million": 0.043774703292746714,
+      "appearance_probability": 0.05980694300280223
+    },
+    {
+      "element": 596,
+      "name": "Ruggeri",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.3,
+      "expected_points": 0.19417565928873626,
+      "points_per_million": 0.04515713006714797,
+      "appearance_probability": 0.0582622117658438
+    },
+    {
+      "element": 190,
+      "name": "Tchaouna",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 5.2,
+      "expected_points": 0.19336646865166743,
+      "points_per_million": 0.03718585935608989,
+      "appearance_probability": 0.05991643605249964
+    },
+    {
+      "element": 662,
+      "name": "Nicoll-Jazuli",
+      "position": "MID",
+      "team": "CHE",
+      "price_millions": 4.5,
+      "expected_points": 0.18460679268427524,
+      "points_per_million": 0.04102373170761672,
+      "appearance_probability": 0.05342158053971986
+    },
+    {
+      "element": 587,
+      "name": "Rulli",
+      "position": "GK",
+      "team": "MCI",
+      "price_millions": 4.9,
+      "expected_points": 0.17793380505817596,
+      "points_per_million": 0.03631302144044407,
+      "appearance_probability": 0.031142901194814637
+    },
+    {
+      "element": 531,
+      "name": "Ellborg",
+      "position": "GK",
+      "team": "SUN",
+      "price_millions": 4.4,
+      "expected_points": 0.17776765850067394,
+      "points_per_million": 0.04040174056833498,
+      "appearance_probability": 0.04172927659579947
+    },
+    {
+      "element": 126,
+      "name": "O'Riley",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.4,
+      "expected_points": 0.17255502873335277,
+      "points_per_million": 0.03195463495062088,
+      "appearance_probability": 0.054779592486150296
+    },
+    {
+      "element": 670,
+      "name": "Subuloye",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.0,
+      "expected_points": 0.17161705174722364,
+      "points_per_million": 0.04290426293680591,
+      "appearance_probability": 0.04866838226805932
+    },
+    {
+      "element": 658,
+      "name": "Ibrahim",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 4.5,
+      "expected_points": 0.16111969346090932,
+      "points_per_million": 0.03580437632464652,
+      "appearance_probability": 0.059251428332807554
+    },
+    {
+      "element": 83,
+      "name": "Valdimarsson",
+      "position": "GK",
+      "team": "BRE",
+      "price_millions": 4.4,
+      "expected_points": 0.1602415723388986,
+      "points_per_million": 0.036418539167931495,
+      "appearance_probability": 0.15553048398851693
+    },
+    {
+      "element": 577,
+      "name": "Tomiyasu",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.3,
+      "expected_points": 0.1596098775213177,
+      "points_per_million": 0.0371185761677483,
+      "appearance_probability": 0.06027481470335843
+    },
+    {
+      "element": 675,
+      "name": "Proctor",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.5,
+      "expected_points": 0.1576684460795605,
+      "points_per_million": 0.035037432462124554,
+      "appearance_probability": 0.06274608924813989
+    },
+    {
+      "element": 659,
+      "name": "Miley",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.5,
+      "expected_points": 0.15679044026453753,
+      "points_per_million": 0.03484232005878612,
+      "appearance_probability": 0.05371877049697
+    },
+    {
+      "element": 665,
+      "name": "Mills",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.5,
+      "expected_points": 0.15679044026453753,
+      "points_per_million": 0.03484232005878612,
+      "appearance_probability": 0.05371877049697
+    },
+    {
+      "element": 666,
+      "name": "Thompson",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 4.5,
+      "expected_points": 0.15679044026453753,
+      "points_per_million": 0.03484232005878612,
+      "appearance_probability": 0.05371877049697
+    },
+    {
+      "element": 29,
+      "name": "M.Bizot",
+      "position": "GK",
+      "team": "AVL",
+      "price_millions": 4.5,
+      "expected_points": 0.147703752476911,
+      "points_per_million": 0.03282305610598022,
+      "appearance_probability": 0.03440091125166605
+    },
+    {
+      "element": 615,
+      "name": "Di Gregorio",
+      "position": "GK",
+      "team": "BOU",
+      "price_millions": 4.5,
+      "expected_points": 0.14709530977893684,
+      "points_per_million": 0.03268784661754152,
+      "appearance_probability": 0.03707098816795488
+    },
+    {
+      "element": 653,
+      "name": "Samba",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 4.4,
+      "expected_points": 0.13270384381164374,
+      "points_per_million": 0.0301599645026463,
+      "appearance_probability": 0.035392118842376905
+    },
+    {
+      "element": 608,
+      "name": "Jebbison",
+      "position": "FWD",
+      "team": "BOU",
+      "price_millions": 4.9,
+      "expected_points": 0.13063649507043523,
+      "points_per_million": 0.026660509198048004,
+      "appearance_probability": 0.0447482309422134
+    },
+    {
+      "element": 676,
+      "name": "G. Pickford",
+      "position": "GK",
+      "team": "EVE",
+      "price_millions": 4.0,
+      "expected_points": 0.12999217678374678,
+      "points_per_million": 0.032498044195936694,
+      "appearance_probability": 0.03190238594062176
+    },
+    {
+      "element": 674,
+      "name": "Kaiser",
+      "position": "GK",
+      "team": "FUL",
+      "price_millions": 4.0,
+      "expected_points": 0.12506936442987251,
+      "points_per_million": 0.03126734110746813,
+      "appearance_probability": 0.029940130279253938
+    },
+    {
+      "element": 685,
+      "name": "Whittaker",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.5,
+      "expected_points": 0.12487672994541361,
+      "points_per_million": 0.027750384432314135,
+      "appearance_probability": 0.05560935528137359
+    },
+    {
+      "element": 468,
+      "name": "John",
+      "position": "GK",
+      "team": "NFO",
+      "price_millions": 4.4,
+      "expected_points": 0.12458317093857309,
+      "points_per_million": 0.028314357031493882,
+      "appearance_probability": 0.03072514641509683
+    },
+    {
+      "element": 671,
+      "name": "Gunter",
+      "position": "GK",
+      "team": "TOT",
+      "price_millions": 4.0,
+      "expected_points": 0.12359984610443484,
+      "points_per_million": 0.03089996152610871,
+      "appearance_probability": 0.031874471908398934
+    },
+    {
+      "element": 622,
+      "name": "Braithwaite",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 3.9,
+      "expected_points": 0.12270238277063655,
+      "points_per_million": 0.03146214942836835,
+      "appearance_probability": 0.03202195790725406
+    },
+    {
+      "element": 629,
+      "name": "Zetterer",
+      "position": "GK",
+      "team": "LEE",
+      "price_millions": 4.0,
+      "expected_points": 0.11372781628025047,
+      "points_per_million": 0.028431954070062618,
+      "appearance_probability": 0.029006239061138705
+    },
+    {
+      "element": 497,
+      "name": "Dubravka",
+      "position": "GK",
+      "team": "TOT",
+      "price_millions": 3.8,
+      "expected_points": 0.11288307061552649,
+      "points_per_million": 0.029706071214612235,
+      "appearance_probability": 0.04315363136851592
+    },
+    {
+      "element": 664,
+      "name": "Salia",
+      "position": "FWD",
+      "team": "NEW",
+      "price_millions": 4.5,
+      "expected_points": 0.11256352275277727,
+      "points_per_million": 0.02501411616728384,
+      "appearance_probability": 0.03417539600160128
+    },
+    {
+      "element": 137,
+      "name": "Tzimas",
+      "position": "FWD",
+      "team": "BHA",
+      "price_millions": 5.4,
+      "expected_points": 0.10806346612778445,
+      "points_per_million": 0.02001175298662675,
+      "appearance_probability": 0.020064103046327057
+    },
+    {
+      "element": 51,
+      "name": "George Hemmings",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.2,
+      "expected_points": 0.10449856021690741,
+      "points_per_million": 0.024880609575454144,
+      "appearance_probability": 0.022325501606478417
+    },
+    {
+      "element": 355,
+      "name": "Davies",
+      "position": "GK",
+      "team": "LIV",
+      "price_millions": 3.9,
+      "expected_points": 0.1016660664936833,
+      "points_per_million": 0.026068222177867514,
+      "appearance_probability": 0.022080590480108023
+    },
+    {
+      "element": 325,
+      "name": "Darlow",
+      "position": "GK",
+      "team": "MUN",
+      "price_millions": 4.4,
+      "expected_points": 0.10050596973264958,
+      "points_per_million": 0.02284226584832945,
+      "appearance_probability": 0.02392432456569453
+    },
+    {
+      "element": 434,
+      "name": "J.Fletcher",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.8,
+      "expected_points": 0.10016157478569492,
+      "points_per_million": 0.020866994747019776,
+      "appearance_probability": 0.02914031248795449
+    },
+    {
+      "element": 99,
+      "name": "Milambo",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 5.0,
+      "expected_points": 0.09836631046260054,
+      "points_per_million": 0.019673262092520107,
+      "appearance_probability": 0.03192554135259185
+    },
+    {
+      "element": 560,
+      "name": "Penders",
+      "position": "GK",
+      "team": "CHE",
+      "price_millions": 4.4,
+      "expected_points": 0.08842803515809367,
+      "points_per_million": 0.020097280717748557,
+      "appearance_probability": 0.011754490425746607
+    },
+    {
+      "element": 160,
+      "name": "Garnacho",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.6,
+      "expected_points": 0.08764621599284031,
+      "points_per_million": 0.015651109998721484,
+      "appearance_probability": 0.031444257129083615
+    },
+    {
+      "element": 50,
+      "name": "Burrowes",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.3,
+      "expected_points": 0.0859417590650952,
+      "points_per_million": 0.019986455596533767,
+      "appearance_probability": 0.02386841101912434
+    },
+    {
+      "element": 2,
+      "name": "Arrizabalaga",
+      "position": "GK",
+      "team": "ARS",
+      "price_millions": 4.9,
+      "expected_points": 0.08155697810909324,
+      "points_per_million": 0.016644281246753722,
+      "appearance_probability": 0.0173272734885847
+    },
+    {
+      "element": 682,
+      "name": "Ndiaye",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 4.0,
+      "expected_points": 0.0815416450393968,
+      "points_per_million": 0.0203854112598492,
+      "appearance_probability": 0.02774704698208396
+    },
+    {
+      "element": 508,
+      "name": "Davies",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 3.8,
+      "expected_points": 0.07943225560017847,
+      "points_per_million": 0.020903225157941702,
+      "appearance_probability": 0.023809524054044677
+    },
+    {
+      "element": 227,
+      "name": "Travers",
+      "position": "GK",
+      "team": "EVE",
+      "price_millions": 5.0,
+      "expected_points": 0.07632617649544408,
+      "points_per_million": 0.015265235299088816,
+      "appearance_probability": 0.018005341568019695
+    },
+    {
+      "element": 66,
+      "name": "Soler",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.0,
+      "expected_points": 0.07252174477578154,
+      "points_per_million": 0.018130436193945384,
+      "appearance_probability": 0.027006898615664587
+    },
+    {
+      "element": 221,
+      "name": "Drakes-Thomas",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.3,
+      "expected_points": 0.0712130212431533,
+      "points_per_million": 0.016561167730965887,
+      "appearance_probability": 0.021576320803149255
+    },
+    {
+      "element": 438,
+      "name": "Fletcher",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.3,
+      "expected_points": 0.06706521622829446,
+      "points_per_million": 0.015596561913556852,
+      "appearance_probability": 0.019828626658981698
+    },
+    {
+      "element": 92,
+      "name": "Ji-soo",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.4,
+      "expected_points": 0.06591510872342231,
+      "points_per_million": 0.014980706528050523,
+      "appearance_probability": 0.02274162768507691
+    },
+    {
+      "element": 218,
+      "name": "Doucour\u00e9",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.7,
+      "expected_points": 0.06174412111339951,
+      "points_per_million": 0.013137047045404152,
+      "appearance_probability": 0.017787515104200124
+    },
+    {
+      "element": 437,
+      "name": "Bendito Mantato",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.3,
+      "expected_points": 0.061167864865757614,
+      "points_per_million": 0.014225084852501771,
+      "appearance_probability": 0.01871423201108815
+    },
+    {
+      "element": 677,
+      "name": "Jones",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.0,
+      "expected_points": 0.05851980471742373,
+      "points_per_million": 0.014629951179355933,
+      "appearance_probability": 0.025046880873713626
+    },
+    {
+      "element": 396,
+      "name": "Vitor Reis",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 4.4,
+      "expected_points": 0.05846190710046024,
+      "points_per_million": 0.013286797068286416,
+      "appearance_probability": 0.01546391697419736
+    },
+    {
+      "element": 524,
+      "name": "Olusesi",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 4.3,
+      "expected_points": 0.057897247815296274,
+      "points_per_million": 0.013464476236115413,
+      "appearance_probability": 0.02440768141312927
+    },
+    {
+      "element": 606,
+      "name": "Rowe",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.0,
+      "expected_points": 0.05722912912452568,
+      "points_per_million": 0.01430728228113142,
+      "appearance_probability": 0.0181013921928035
+    },
+    {
+      "element": 65,
+      "name": "J.Araujo",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.4,
+      "expected_points": 0.05300929658213725,
+      "points_per_million": 0.012047567405031193,
+      "appearance_probability": 0.023920631737590903
+    },
+    {
+      "element": 657,
+      "name": "Nunes",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 4.5,
+      "expected_points": 0.05182749284697962,
+      "points_per_million": 0.011517220632662138,
+      "appearance_probability": 0.019668938769216975
+    },
+    {
+      "element": 443,
+      "name": "Gillespie",
+      "position": "GK",
+      "team": "NEW",
+      "price_millions": 4.4,
+      "expected_points": 0.05154484029004416,
+      "points_per_million": 0.01171473642955549,
+      "appearance_probability": 0.011831688426154485
+    },
+    {
+      "element": 103,
+      "name": "Dasilva",
+      "position": "MID",
+      "team": "BRE",
+      "price_millions": 4.8,
+      "expected_points": 0.05118423698637394,
+      "points_per_million": 0.010663382705494572,
+      "appearance_probability": 0.012915680951620599
+    },
+    {
+      "element": 352,
+      "name": "Woodman",
+      "position": "GK",
+      "team": "LIV",
+      "price_millions": 3.9,
+      "expected_points": 0.05009400662888906,
+      "points_per_million": 0.01284461708433053,
+      "appearance_probability": 0.014492548220963712
+    },
+    {
+      "element": 663,
+      "name": "Pivas",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.0,
+      "expected_points": 0.04909658924698128,
+      "points_per_million": 0.01227414731174532,
+      "appearance_probability": 0.017903193412805773
+    },
+    {
+      "element": 228,
+      "name": "King",
+      "position": "GK",
+      "team": "EVE",
+      "price_millions": 4.4,
+      "expected_points": 0.04880757531973342,
+      "points_per_million": 0.011092630754484868,
+      "appearance_probability": 0.012262814459460746
+    },
+    {
+      "element": 660,
+      "name": "Fredrick",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.0,
+      "expected_points": 0.04821984180592328,
+      "points_per_million": 0.01205496045148082,
+      "appearance_probability": 0.017690186083700585
+    },
+    {
+      "element": 169,
+      "name": "Mheuka",
+      "position": "FWD",
+      "team": "CHE",
+      "price_millions": 4.5,
+      "expected_points": 0.04651146588515361,
+      "points_per_million": 0.010335881307811913,
+      "appearance_probability": 0.009711308116852651
+    },
+    {
+      "element": 424,
+      "name": "Amass",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 3.9,
+      "expected_points": 0.044993332567911576,
+      "points_per_million": 0.011536751940490147,
+      "appearance_probability": 0.014893831788198118
+    },
+    {
+      "element": 476,
+      "name": "O.Richards",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 3.9,
+      "expected_points": 0.04481948904944821,
+      "points_per_million": 0.011492176679345696,
+      "appearance_probability": 0.01929497535388339
+    },
+    {
+      "element": 603,
+      "name": "Lienou",
+      "position": "DEF",
+      "team": "LEE",
+      "price_millions": 4.0,
+      "expected_points": 0.04359521230778122,
+      "points_per_million": 0.010898803076945305,
+      "appearance_probability": 0.019707810223079124
+    },
+    {
+      "element": 361,
+      "name": "Lucky",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 3.9,
+      "expected_points": 0.0430680298288513,
+      "points_per_million": 0.011043084571500333,
+      "appearance_probability": 0.014873658301660684
+    },
+    {
+      "element": 604,
+      "name": "Cresswell",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 4.4,
+      "expected_points": 0.042739751496205194,
+      "points_per_million": 0.00971357988550118,
+      "appearance_probability": 0.02056660477597124
+    },
+    {
+      "element": 667,
+      "name": "Wright",
+      "position": "GK",
+      "team": "AVL",
+      "price_millions": 4.0,
+      "expected_points": 0.042458560643299455,
+      "points_per_million": 0.010614640160824864,
+      "appearance_probability": 0.009223865948080489
+    },
+    {
+      "element": 386,
+      "name": "Bettinelli",
+      "position": "GK",
+      "team": "MCI",
+      "price_millions": 4.4,
+      "expected_points": 0.041017310824203956,
+      "points_per_million": 0.00932211609640999,
+      "appearance_probability": 0.007841992275682658
+    },
+    {
+      "element": 495,
+      "name": "Austin",
+      "position": "GK",
+      "team": "TOT",
+      "price_millions": 4.0,
+      "expected_points": 0.04025494499700971,
+      "points_per_million": 0.010063736249252428,
+      "appearance_probability": 0.011149373564847253
+    },
+    {
+      "element": 654,
+      "name": "Graham",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 4.3,
+      "expected_points": 0.03976776090065618,
+      "points_per_million": 0.009248316488524694,
+      "appearance_probability": 0.01816846468381137
+    },
+    {
+      "element": 669,
+      "name": "Sharman-Lowe",
+      "position": "GK",
+      "team": "CHE",
+      "price_millions": 3.9,
+      "expected_points": 0.03951952416328273,
+      "points_per_million": 0.010133211323918648,
+      "appearance_probability": 0.008485260493289334
+    },
+    {
+      "element": 621,
+      "name": "McAidoo",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 4.3,
+      "expected_points": 0.03882902075194274,
+      "points_per_million": 0.009030004826033196,
+      "appearance_probability": 0.011709787693543748
+    },
+    {
+      "element": 272,
+      "name": "Kusi-Asare",
+      "position": "FWD",
+      "team": "FUL",
+      "price_millions": 4.2,
+      "expected_points": 0.03759053734652519,
+      "points_per_million": 0.008950127939648854,
+      "appearance_probability": 0.013911044895921409
+    },
+    {
+      "element": 661,
+      "name": "Balcombe",
+      "position": "GK",
+      "team": "BRE",
+      "price_millions": 4.0,
+      "expected_points": 0.0375373862438577,
+      "points_per_million": 0.009384346560964424,
+      "appearance_probability": 0.00900754107279327
+    },
+    {
+      "element": 414,
+      "name": "Heaton",
+      "position": "GK",
+      "team": "MUN",
+      "price_millions": 4.0,
+      "expected_points": 0.0363040294202447,
+      "points_per_million": 0.009076007355061175,
+      "appearance_probability": 0.008057482139483582
+    },
+    {
+      "element": 555,
+      "name": "Matthews",
+      "position": "GK",
+      "team": "CRY",
+      "price_millions": 3.9,
+      "expected_points": 0.03607991042951695,
+      "points_per_million": 0.009251259084491526,
+      "appearance_probability": 0.009005877061475803
+    },
+    {
+      "element": 111,
+      "name": "Steele",
+      "position": "GK",
+      "team": "BHA",
+      "price_millions": 3.8,
+      "expected_points": 0.035106031202338794,
+      "points_per_million": 0.009238429263773367,
+      "appearance_probability": 0.009005985626182253
+    },
+    {
+      "element": 382,
+      "name": "Danns",
+      "position": "FWD",
+      "team": "LIV",
+      "price_millions": 4.5,
+      "expected_points": 0.034237101684534484,
+      "points_per_million": 0.007608244818785441,
+      "appearance_probability": 0.01062300907748913
+    },
+    {
+      "element": 625,
+      "name": "Cairns",
+      "position": "GK",
+      "team": "LEE",
+      "price_millions": 3.9,
+      "expected_points": 0.03406782558826446,
+      "points_per_million": 0.008735339894426784,
+      "appearance_probability": 0.009435891488130984
+    },
+    {
+      "element": 623,
+      "name": "Bentley",
+      "position": "GK",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 0.033807785310462524,
+      "points_per_million": 0.008668662900118597,
+      "appearance_probability": 0.008844599003820883
+    },
+    {
+      "element": 395,
+      "name": "Lewis",
+      "position": "DEF",
+      "team": "MCI",
+      "price_millions": 4.2,
+      "expected_points": 0.03243000920891601,
+      "points_per_million": 0.007721430764027622,
+      "appearance_probability": 0.015070814895325238
+    },
+    {
+      "element": 363,
+      "name": "Leoni",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 3.9,
+      "expected_points": 0.03230102237163847,
+      "points_per_million": 0.00828231342862525,
+      "appearance_probability": 0.007436829150830342
+    },
+    {
+      "element": 58,
+      "name": "Forster",
+      "position": "GK",
+      "team": "BOU",
+      "price_millions": 3.9,
+      "expected_points": 0.030628430367382328,
+      "points_per_million": 0.007853443683944186,
+      "appearance_probability": 0.008898997025503655
+    },
+    {
+      "element": 509,
+      "name": "Byfield",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 4.0,
+      "expected_points": 0.030296609654057824,
+      "points_per_million": 0.007574152413514456,
+      "appearance_probability": 0.0084963606657194
+    },
+    {
+      "element": 297,
+      "name": "Gyabi",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.4,
+      "expected_points": 0.03018433554180542,
+      "points_per_million": 0.006860076259501231,
+      "appearance_probability": 0.009011420615677458
+    },
+    {
+      "element": 134,
+      "name": "Oriola",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 4.3,
+      "expected_points": 0.02883526182153699,
+      "points_per_million": 0.0067058748422179045,
+      "appearance_probability": 0.007664368568693522
+    },
+    {
+      "element": 510,
+      "name": "Rowswell",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 3.9,
+      "expected_points": 0.028176400163936396,
+      "points_per_million": 0.007224717990752923,
+      "appearance_probability": 0.00800111100555255
+    },
+    {
+      "element": 564,
+      "name": "Scherpen",
+      "position": "GK",
+      "team": "IPS",
+      "price_millions": 4.3,
+      "expected_points": 0.024681296412918698,
+      "points_per_million": 0.0057398363750973715,
+      "appearance_probability": 0.005796870733960993
+    },
+    {
+      "element": 107,
+      "name": "Furo",
+      "position": "FWD",
+      "team": "BRE",
+      "price_millions": 4.4,
+      "expected_points": 0.01931888837248954,
+      "points_per_million": 0.004390656448293077,
+      "appearance_probability": 0.003326939932468591
+    },
+    {
+      "element": 3,
+      "name": "Meslier",
+      "position": "GK",
+      "team": "ARS",
+      "price_millions": 4.9,
+      "expected_points": 0.015049658616259435,
+      "points_per_million": 0.0030713589012774352,
+      "appearance_probability": 0.0034378251085573743
+    },
+    {
+      "element": 590,
+      "name": "Benda",
+      "position": "GK",
+      "team": "NFO",
+      "price_millions": 4.5,
+      "expected_points": 0.013781747998978197,
+      "points_per_million": 0.0030626106664395996,
+      "appearance_probability": 0.00402469181587067
+    },
+    {
+      "element": 12,
+      "name": "Saka",
+      "position": "MID",
+      "team": "ARS",
+      "price_millions": 9.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 21,
+      "name": "N\u00f8rgaard",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 37,
+      "name": "Lindel\u00f6f",
+      "position": "DEF",
+      "team": "AVL",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 48,
+      "name": "Onana",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 54,
+      "name": "Gomes",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 76,
+      "name": "T\u00f3th.A",
+      "position": "MID",
+      "team": "BOU",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 82,
+      "name": "Kelleher",
+      "position": "GK",
+      "team": "BRE",
+      "price_millions": 5.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 84,
+      "name": "Collins",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 5.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 89,
+      "name": "Henry",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 90,
+      "name": "Hickey",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 93,
+      "name": "Schuster",
+      "position": "DEF",
+      "team": "BRE",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 108,
+      "name": "Wilson",
+      "position": "FWD",
+      "team": "BRE",
+      "price_millions": 5.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 116,
+      "name": "Dunk",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 4.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 121,
+      "name": "Mitoma",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 131,
+      "name": "Baleba",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 135,
+      "name": "Yohanna",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 4.7,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 139,
+      "name": "Ferguson",
+      "position": "FWD",
+      "team": "BHA",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 142,
+      "name": "James",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 5.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 147,
+      "name": "Tosin",
+      "position": "DEF",
+      "team": "TOT",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 148,
+      "name": "Hato",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 149,
+      "name": "Colwill",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 170,
+      "name": "Emegha",
+      "position": "FWD",
+      "team": "CHE",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 180,
+      "name": "Woolfenden",
+      "position": "DEF",
+      "team": "COV",
+      "price_millions": 3.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 187,
+      "name": "Eccles",
+      "position": "MID",
+      "team": "COV",
+      "price_millions": 4.7,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 193,
+      "name": "Wright",
+      "position": "FWD",
+      "team": "COV",
+      "price_millions": 5.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 206,
+      "name": "Chadi Riad",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 208,
+      "name": "Sarr",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 6.1,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 223,
+      "name": "Mateta",
+      "position": "FWD",
+      "team": "CRY",
+      "price_millions": 6.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 239,
+      "name": "Garner",
+      "position": "MID",
+      "team": "EVE",
+      "price_millions": 6.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 240,
+      "name": "Iroegbunam",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 5.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 251,
+      "name": "Lecomte",
+      "position": "GK",
+      "team": "FUL",
+      "price_millions": 3.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 254,
+      "name": "Robinson",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 264,
+      "name": "Bobb",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 268,
+      "name": "King",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 5.1,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 269,
+      "name": "Sessegnon",
+      "position": "DEF",
+      "team": "FUL",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 270,
+      "name": "Reed",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.003221814475308001
+    },
+    {
+      "element": 280,
+      "name": "Coyle",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 291,
+      "name": "Matazo",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 295,
+      "name": "McBurnie",
+      "position": "FWD",
+      "team": "HUL",
+      "price_millions": 5.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 308,
+      "name": "Furlong",
+      "position": "DEF",
+      "team": "IPS",
+      "price_millions": 3.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 337,
+      "name": "Aaronson",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 5.1,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 338,
+      "name": "Ampadu",
+      "position": "MID",
+      "team": "LEE",
+      "price_millions": 5.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 349,
+      "name": "Mateo Joseph",
+      "position": "FWD",
+      "team": "LEE",
+      "price_millions": 4.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 354,
+      "name": "Jaros",
+      "position": "GK",
+      "team": "LIV",
+      "price_millions": 4.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 360,
+      "name": "Bradley",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 371,
+      "name": "Gravenberch",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 5.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 374,
+      "name": "Endo",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 380,
+      "name": "Ekitik\u00e9",
+      "position": "FWD",
+      "team": "LIV",
+      "price_millions": 7.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 403,
+      "name": "S\u00e1vio",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 6.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 406,
+      "name": "Kova\u010di\u0107",
+      "position": "MID",
+      "team": "MCI",
+      "price_millions": 5.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 420,
+      "name": "Yoro",
+      "position": "DEF",
+      "team": "MUN",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 433,
+      "name": "Ugarte",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 5.0,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 439,
+      "name": "\u0160e\u0161ko",
+      "position": "FWD",
+      "team": "MUN",
+      "price_millions": 6.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 444,
+      "name": "Jaouen",
+      "position": "GK",
+      "team": "NEW",
+      "price_millions": 4.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 450,
+      "name": "Livramento",
+      "position": "DEF",
+      "team": "NEW",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 464,
+      "name": "Wissa",
+      "position": "FWD",
+      "team": "NEW",
+      "price_millions": 5.7,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 475,
+      "name": "Savona",
+      "position": "DEF",
+      "team": "NFO",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 490,
+      "name": "Wood",
+      "position": "FWD",
+      "team": "NFO",
+      "price_millions": 5.6,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 492,
+      "name": "Awoniyi",
+      "position": "FWD",
+      "team": "COV",
+      "price_millions": 5.4,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 513,
+      "name": "Xavi",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 517,
+      "name": "Odobert",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 532,
+      "name": "Ballard",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.7,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 544,
+      "name": "Xhaka",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 5.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 547,
+      "name": "Mundle",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 549,
+      "name": "Talbi",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 5.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 552,
+      "name": "Brobbey",
+      "position": "FWD",
+      "team": "SUN",
+      "price_millions": 5.6,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 556,
+      "name": "Targett",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 3.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 561,
+      "name": "Anselmino",
+      "position": "DEF",
+      "team": "CHE",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 563,
+      "name": "Morita",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 573,
+      "name": "Sanchez",
+      "position": "DEF",
+      "team": "BOU",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 576,
+      "name": "Stroud",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.8,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 578,
+      "name": "Mudryk",
+      "position": "MID",
+      "team": "TOT",
+      "price_millions": 5.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 579,
+      "name": "Araujo",
+      "position": "DEF",
+      "team": "LIV",
+      "price_millions": 5.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 580,
+      "name": "Charles",
+      "position": "MID",
+      "team": "FUL",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 605,
+      "name": "Yalcouy\u00e9",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 4.2,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 618,
+      "name": "Goretzka",
+      "position": "MID",
+      "team": "AVL",
+      "price_millions": 5.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 619,
+      "name": "Palacios",
+      "position": "MID",
+      "team": "IPS",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 633,
+      "name": "Ahanor",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 643,
+      "name": "Chilwell",
+      "position": "DEF",
+      "team": "CRY",
+      "price_millions": 4.3,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 644,
+      "name": "Timber",
+      "position": "MID",
+      "team": "CRY",
+      "price_millions": 4.9,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    },
+    {
+      "element": 673,
+      "name": "Browne",
+      "position": "MID",
+      "team": "SUN",
+      "price_millions": 4.5,
+      "expected_points": 0.0,
+      "points_per_million": 0.0,
+      "appearance_probability": 0.0
+    }
+  ],
+  "top_players": [
+    {
+      "element": 166,
+      "name": "N.Jackson",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 7.0,
+      "expected_points": 6.586645492706232,
+      "points_per_million": 0.9409493561008903,
+      "appearance_probability": 0.924749455894532
+    },
+    {
+      "element": 411,
+      "name": "Haaland",
+      "position": "FWD",
+      "team": "MCI",
+      "price_millions": 15.9,
+      "expected_points": 6.178437311148914,
+      "points_per_million": 0.3885809629653405,
+      "appearance_probability": 0.9995584875492265
+    },
+    {
+      "element": 426,
+      "name": "B.Fernandes",
+      "position": "MID",
+      "team": "MUN",
+      "price_millions": 11.7,
+      "expected_points": 5.951378670686955,
+      "points_per_million": 0.5086648436484578,
+      "appearance_probability": 0.99313101229565
+    },
+    {
+      "element": 453,
+      "name": "Barnes",
+      "position": "MID",
+      "team": "NEW",
+      "price_millions": 6.6,
+      "expected_points": 5.338936289577904,
+      "points_per_million": 0.808929740845137,
+      "appearance_probability": 0.928192297939727
+    },
+    {
+      "element": 346,
+      "name": "Calvert-Lewin",
+      "position": "FWD",
+      "team": "LEE",
+      "price_millions": 6.5,
+      "expected_points": 5.236666212311544,
+      "points_per_million": 0.8056409557402375,
+      "appearance_probability": 0.9267608301464934
+    },
+    {
+      "element": 366,
+      "name": "Wirtz",
+      "position": "MID",
+      "team": "LIV",
+      "price_millions": 8.1,
+      "expected_points": 5.143621351231013,
+      "points_per_million": 0.6350149816334584,
+      "appearance_probability": 0.9610451076287623
+    },
+    {
+      "element": 379,
+      "name": "Isak",
+      "position": "FWD",
+      "team": "LIV",
+      "price_millions": 9.2,
+      "expected_points": 5.021280908065744,
+      "points_per_million": 0.5457914030506245,
+      "appearance_probability": 0.9239413810806717
+    },
+    {
+      "element": 504,
+      "name": "Vuskovic",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.6,
+      "expected_points": 4.848496666403327,
+      "points_per_million": 0.8658029761434514,
+      "appearance_probability": 0.9237657322494407
+    },
+    {
+      "element": 127,
+      "name": "Gomez",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.1,
+      "expected_points": 4.84705819865991,
+      "points_per_million": 0.9504035683646884,
+      "appearance_probability": 0.8899258755931594
+    },
+    {
+      "element": 249,
+      "name": "Barry",
+      "position": "FWD",
+      "team": "EVE",
+      "price_millions": 5.7,
+      "expected_points": 4.813891454467436,
+      "points_per_million": 0.8445423604328834,
+      "appearance_probability": 0.8849614624969606
+    }
+  ],
+  "top_by_position": {
+    "GK": [
+      {
+        "element": 109,
+        "name": "Verbruggen",
+        "position": "GK",
+        "team": "BHA",
+        "price_millions": 5.0,
+        "expected_points": 3.907547591230724,
+        "points_per_million": 0.7815095182461448,
+        "appearance_probability": 0.92666407257661
+      },
+      {
+        "element": 572,
+        "name": "Tzolakis",
+        "position": "GK",
+        "team": "HUL",
+        "price_millions": 4.7,
+        "expected_points": 3.7207232252850364,
+        "points_per_million": 0.7916432394223482,
+        "appearance_probability": 0.7976092286838677
+      },
+      {
+        "element": 1,
+        "name": "Raya",
+        "position": "GK",
+        "team": "ARS",
+        "price_millions": 6.2,
+        "expected_points": 3.546640646906782,
+        "points_per_million": 0.5720388140172229,
+        "appearance_probability": 0.9415763711476774
+      },
+      {
+        "element": 529,
+        "name": "Roefs",
+        "position": "GK",
+        "team": "SUN",
+        "price_millions": 4.8,
+        "expected_points": 3.3796957030832995,
+        "points_per_million": 0.7041032714756874,
+        "appearance_probability": 0.9009206197642088
+      },
+      {
+        "element": 350,
+        "name": "A.Becker",
+        "position": "GK",
+        "team": "LIV",
+        "price_millions": 5.5,
+        "expected_points": 3.301936268941085,
+        "points_per_million": 0.6003520488983791,
+        "appearance_probability": 0.8637244656561142
+      }
+    ],
+    "DEF": [
+      {
+        "element": 504,
+        "name": "Vuskovic",
+        "position": "DEF",
+        "team": "BHA",
+        "price_millions": 5.6,
+        "expected_points": 4.848496666403327,
+        "points_per_million": 0.8658029761434514,
+        "appearance_probability": 0.9237657322494407
+      },
+      {
+        "element": 115,
+        "name": "De Cuyper",
+        "position": "DEF",
+        "team": "BHA",
+        "price_millions": 5.8,
+        "expected_points": 4.434585708493741,
+        "points_per_million": 0.7645837428437485,
+        "appearance_probability": 0.8639080034418799
+      },
+      {
+        "element": 4,
+        "name": "Gabriel",
+        "position": "DEF",
+        "team": "ARS",
+        "price_millions": 8.3,
+        "expected_points": 4.349522190001168,
+        "points_per_million": 0.5240388180724298,
+        "appearance_probability": 0.9771978110315678
+      },
+      {
+        "element": 566,
+        "name": "Silva",
+        "position": "DEF",
+        "team": "BOU",
+        "price_millions": 5.3,
+        "expected_points": 4.274961430359815,
+        "points_per_million": 0.8065964962943046,
+        "appearance_probability": 0.811901429058366
+      },
+      {
+        "element": 534,
+        "name": "Hume",
+        "position": "DEF",
+        "team": "SUN",
+        "price_millions": 4.1,
+        "expected_points": 4.229182498116099,
+        "points_per_million": 1.0315079263697804,
+        "appearance_probability": 0.9081529853847294
+      }
+    ],
+    "MID": [
+      {
+        "element": 426,
+        "name": "B.Fernandes",
+        "position": "MID",
+        "team": "MUN",
+        "price_millions": 11.7,
+        "expected_points": 5.951378670686955,
+        "points_per_million": 0.5086648436484578,
+        "appearance_probability": 0.99313101229565
+      },
+      {
+        "element": 453,
+        "name": "Barnes",
+        "position": "MID",
+        "team": "NEW",
+        "price_millions": 6.6,
+        "expected_points": 5.338936289577904,
+        "points_per_million": 0.808929740845137,
+        "appearance_probability": 0.928192297939727
+      },
+      {
+        "element": 366,
+        "name": "Wirtz",
+        "position": "MID",
+        "team": "LIV",
+        "price_millions": 8.1,
+        "expected_points": 5.143621351231013,
+        "points_per_million": 0.6350149816334584,
+        "appearance_probability": 0.9610451076287623
+      },
+      {
+        "element": 127,
+        "name": "Gomez",
+        "position": "MID",
+        "team": "BHA",
+        "price_millions": 5.1,
+        "expected_points": 4.84705819865991,
+        "points_per_million": 0.9504035683646884,
+        "appearance_probability": 0.8899258755931594
+      },
+      {
+        "element": 480,
+        "name": "Gibbs-White",
+        "position": "MID",
+        "team": "NFO",
+        "price_millions": 8.0,
+        "expected_points": 4.7403245145535875,
+        "points_per_million": 0.5925405643191984,
+        "appearance_probability": 0.9824207043877562
+      }
+    ],
+    "FWD": [
+      {
+        "element": 166,
+        "name": "N.Jackson",
+        "position": "FWD",
+        "team": "AVL",
+        "price_millions": 7.0,
+        "expected_points": 6.586645492706232,
+        "points_per_million": 0.9409493561008903,
+        "appearance_probability": 0.924749455894532
+      },
+      {
+        "element": 411,
+        "name": "Haaland",
+        "position": "FWD",
+        "team": "MCI",
+        "price_millions": 15.9,
+        "expected_points": 6.178437311148914,
+        "points_per_million": 0.3885809629653405,
+        "appearance_probability": 0.9995584875492265
+      },
+      {
+        "element": 346,
+        "name": "Calvert-Lewin",
+        "position": "FWD",
+        "team": "LEE",
+        "price_millions": 6.5,
+        "expected_points": 5.236666212311544,
+        "points_per_million": 0.8056409557402375,
+        "appearance_probability": 0.9267608301464934
+      },
+      {
+        "element": 379,
+        "name": "Isak",
+        "position": "FWD",
+        "team": "LIV",
+        "price_millions": 9.2,
+        "expected_points": 5.021280908065744,
+        "points_per_million": 0.5457914030506245,
+        "appearance_probability": 0.9239413810806717
+      },
+      {
+        "element": 249,
+        "name": "Barry",
+        "position": "FWD",
+        "team": "EVE",
+        "price_millions": 5.7,
+        "expected_points": 4.813891454467436,
+        "points_per_million": 0.8445423604328834,
+        "appearance_probability": 0.8849614624969606
+      }
+    ]
+  },
+  "value_picks": [
+    {
+      "element": 534,
+      "name": "Hume",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 4.1,
+      "expected_points": 4.229182498116099,
+      "points_per_million": 1.0315079263697804,
+      "appearance_probability": 0.9081529853847294
+    },
+    {
+      "element": 127,
+      "name": "Gomez",
+      "position": "MID",
+      "team": "BHA",
+      "price_millions": 5.1,
+      "expected_points": 4.84705819865991,
+      "points_per_million": 0.9504035683646884,
+      "appearance_probability": 0.8899258755931594
+    },
+    {
+      "element": 166,
+      "name": "N.Jackson",
+      "position": "FWD",
+      "team": "AVL",
+      "price_millions": 7.0,
+      "expected_points": 6.586645492706232,
+      "points_per_million": 0.9409493561008903,
+      "appearance_probability": 0.924749455894532
+    },
+    {
+      "element": 539,
+      "name": "O'Nien",
+      "position": "DEF",
+      "team": "SUN",
+      "price_millions": 3.9,
+      "expected_points": 3.554934269861423,
+      "points_per_million": 0.9115216076567751,
+      "appearance_probability": 0.7714545618967187
+    },
+    {
+      "element": 504,
+      "name": "Vuskovic",
+      "position": "DEF",
+      "team": "BHA",
+      "price_millions": 5.6,
+      "expected_points": 4.848496666403327,
+      "points_per_million": 0.8658029761434514,
+      "appearance_probability": 0.9237657322494407
+    },
+    {
+      "element": 279,
+      "name": "Ajayi",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.2,
+      "expected_points": 3.596168913195963,
+      "points_per_million": 0.8562306936180863,
+      "appearance_probability": 0.8209213316251388
+    },
+    {
+      "element": 586,
+      "name": "Mendy",
+      "position": "DEF",
+      "team": "HUL",
+      "price_millions": 4.1,
+      "expected_points": 3.4642942572353417,
+      "points_per_million": 0.8449498188378883,
+      "appearance_probability": 0.816446315396041
+    },
+    {
+      "element": 249,
+      "name": "Barry",
+      "position": "FWD",
+      "team": "EVE",
+      "price_millions": 5.7,
+      "expected_points": 4.813891454467436,
+      "points_per_million": 0.8445423604328834,
+      "appearance_probability": 0.8849614624969606
+    },
+    {
+      "element": 290,
+      "name": "Slater",
+      "position": "MID",
+      "team": "HUL",
+      "price_millions": 4.5,
+      "expected_points": 3.7534229033152213,
+      "points_per_million": 0.8340939785144936,
+      "appearance_probability": 0.8194772629788135
+    },
+    {
+      "element": 167,
+      "name": "Delap",
+      "position": "FWD",
+      "team": "NFO",
+      "price_millions": 5.3,
+      "expected_points": 4.409093950694504,
+      "points_per_million": 0.831904518998963,
+      "appearance_probability": 0.7613520930688444
+    }
+  ],
+  "method": "One-gameweek squad from scratch; no owned squad, transfers, hits, or chips. Rankings use expected points, not realized outcomes. Value is points per \u00a3m, not a separate prediction. Availability is already included in forecasts.",
+  "review_method": "Score the published starting XI with double captain points and no autosubs or vice-captain fallback. This fixed-XI benchmark is not an official FPL entry score. Bench outcomes and minutes are reported separately.",
+  "provenance": {
+    "refresh_started_at_utc": "2026-12-24T22:51:35.585912+00:00",
+    "finalized_gameweeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "bootstrap_sha256": "2deec1055e6022b2b5089757c363db8f4b26b3b6e8cebebbf6cbcbbd6e8158c8",
+    "source_sha256": {
+      "weekly_recommendations.py": "cfd9a6171c4fd0798ec5b7071c32ce9aa7933e32e09a0fc44eb42b3439cf4b28",
+      "run_fpl_pipeline.py": "0c5083061ab9610d3bdb20a852a79e461627ba55d819de9c9b67eeb675ec563c",
+      "train_gw1_prior.py": "1136885d2439ca64d0261fd46410a67622d280674e2620abd7eb763c19a602c4",
+      "train_inseason_model.py": "6413236b339906952862dcce89288fe3c5fdeb6e17cd7982ca9d5e33651ba025",
+      "blend_forecasts.py": "a112499d180bf1807462378c423ce0f86ee2d295b3883112aad702321d33237c",
+      "optimize_squad.py": "8d9da47585968e5b6efb075cc70a58e6f82304e227f620f39b2ce895afdd5beb"
+    }
+  }
+}
