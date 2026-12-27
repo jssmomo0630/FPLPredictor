@@ -193,7 +193,7 @@ class TransferPlannerTests(unittest.TestCase):
                     "is_vice_captain": element == 14,
                 })
         plan_rows = pd.DataFrame(rows)
-        report = {"weeks": [
+        report = {"initial_squad": list(range(1, 16)), "weeks": [
             {"gameweek": gameweek, "bank_after": 0, "hit_cost": 0}
             for gameweek in range(16, 20)
         ]}
@@ -201,7 +201,9 @@ class TransferPlannerTests(unittest.TestCase):
 
         def free_hit_result(frame, budget, time_limit):
             gameweek = int(frame["gameweek"].iloc[0])
-            return frame, {
+            squad = frame.assign(position=frame["element_type"].map({1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}))
+            squad.loc[squad["element"].eq(5), ["element", "player_name"]] = [16, "Temporary replacement"]
+            return squad, {
                 "objective": _planned_week_value(frame) + free_hit_gains[gameweek],
                 "solver_status": "FEASIBLE",
             }
@@ -227,6 +229,10 @@ class TransferPlannerTests(unittest.TestCase):
         self.assertEqual(len({row["gameweek"] for row in advice["tentative_schedule"]}), 3)
         self.assertTrue(all(row["reserve_value"] == 0 for row in advice["tentative_schedule"]))
         self.assertEqual(advice["best_by_chip"]["free_hit"]["solver_status"], "FEASIBLE")
+        self.assertEqual(len(advice["best_by_chip"]["free_hit"]["target_squad"]), 15)
+        self.assertEqual(advice["recommended"]["chip"], "free_hit")
+        self.assertEqual(advice["recommended"]["temporary_transfers_out"], ["Player 5"])
+        self.assertEqual(advice["recommended"]["temporary_transfers_in"], ["Temporary replacement"])
         self.assertEqual(next(
             row["gross_gain"] for row in advice["options"]
             if row["chip"] == "free_hit" and row["gameweek"] == 19

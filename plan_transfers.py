@@ -277,6 +277,21 @@ def _optimise_points_frame(
     )
 
 
+def _chip_squad_rows(squad: pd.DataFrame) -> list[dict]:
+    return [
+        {
+            "element": int(row["element"]),
+            "player_name": str(row["player_name"]),
+            "position": str(row["position"]),
+            "role": str(row["role"]),
+            "bench_order": int(row["bench_order"]),
+            "is_captain": bool(row["is_captain"]),
+            "is_vice_captain": bool(row["is_vice_captain"]),
+        }
+        for row in squad.to_dict("records")
+    ]
+
+
 def _allocate_chip_schedule(
     options: list[dict],
     available_chips: set[str],
@@ -405,7 +420,7 @@ def advise_chips(
             budget = int(week_rows["price"].sum()) + int(
                 week_reports[gameweek]["bank_after"]
             )
-            _, ideal = _optimise_points_frame(pool, budget, time_limit)
+            free_hit_squad, ideal = _optimise_points_frame(pool, budget, time_limit)
             free_hit_ideal_values[gameweek] = float(ideal["objective"])
             # Keeping the existing squad is always a legal Free Hit choice.
             # A time-limited counterfactual must not report a negative gain.
@@ -415,6 +430,7 @@ def advise_chips(
                 "gameweek": gameweek,
                 "gross_gain": gross,
                 "solver_status": ideal.get("solver_status"),
+                "target_squad": _chip_squad_rows(free_hit_squad),
             })
 
     if "wildcard" in available:
@@ -494,18 +510,7 @@ def advise_chips(
             "chip": "wildcard",
             "gameweek": gameweek,
             "solver_status": wildcard_result.get("solver_status"),
-            "target_squad": [
-                {
-                    "element": int(row["element"]),
-                    "player_name": str(row["player_name"]),
-                    "position": str(row["position"]),
-                    "role": str(row["role"]),
-                    "bench_order": int(row["bench_order"]),
-                    "is_captain": bool(row["is_captain"]),
-                    "is_vice_captain": bool(row["is_vice_captain"]),
-                }
-                for row in wildcard_squad.to_dict("records")
-            ],
+            "target_squad": _chip_squad_rows(wildcard_squad),
             "gross_gain": wildcard_value - baseline_value,
             "near_term_gain": (
                 near_term_wildcard_value - near_term_baseline_value
@@ -682,6 +687,17 @@ def advise_chips(
     recommended = next(
         (row for row in schedule if row["gameweek"] == current_gameweek), None
     )
+    if recommended and recommended["chip"] == "free_hit" and plan_report.get("initial_squad"):
+        owned_ids = {int(element) for element in plan_report["initial_squad"]}
+        target_ids = {row["element"] for row in recommended["target_squad"]}
+        names = forecasts[forecasts["gameweek"].eq(current_gameweek)].set_index("element")["player_name"]
+        recommended["temporary_transfers_out"] = [
+            str(names.at[element]) for element in sorted(owned_ids - target_ids)
+        ]
+        recommended["temporary_transfers_in"] = [
+            row["player_name"] for row in recommended["target_squad"]
+            if row["element"] not in owned_ids
+        ]
     next_planned = next(
         (row for row in schedule if row["gameweek"] >= current_gameweek), None
     )

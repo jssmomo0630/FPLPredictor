@@ -101,7 +101,40 @@ def _render_advice_email(
     vice = recommendation.get("vice_captain", {}).get("player_name")
     bench = recommendation.get("bench", [])
     chip_advice = recommendation.get("chip_advice", {})
-    wildcard = chip_advice.get("recommended") or {}
+    active_chip = chip_advice.get("recommended") or {}
+    free_hit_active = active_chip.get("chip") == "free_hit" and active_chip.get("gameweek") == gameweek
+    free_hit_lines = []
+    if free_hit_active:
+        summary = "Free Hit is recommended for this deadline. The temporary plan and ordinary-transfer fallback are below."
+        summary_label = "Summary"
+        free_hit_lines.append(
+            f"Projected gain versus the ordinary-transfer plan: {float(active_chip['gross_gain']):+.1f} points."
+        )
+        target = active_chip.get("target_squad") or []
+        if target:
+            outgoing = active_chip.get("temporary_transfers_out", [])
+            incoming = active_chip.get("temporary_transfers_in", [])
+            if outgoing and incoming:
+                free_hit_lines.extend([
+                    f"Temporary transfers out ({len(outgoing)}): {', '.join(outgoing)}",
+                    f"Temporary transfers in ({len(incoming)}): {', '.join(incoming)}",
+                ])
+            def player_label(row: Mapping[str, Any]) -> str:
+                armband = " (C)" if row.get("is_captain") else " (VC)" if row.get("is_vice_captain") else ""
+                return row["player_name"] + armband
+
+            free_hit_lines.append("Free Hit starting XI: " + ", ".join(
+                player_label(row) for row in target if row["role"] == "starting_xi"
+            ))
+            free_hit_lines.append("Free Hit bench order: " + ", ".join(
+                player_label(row)
+                for row in sorted(target, key=lambda row: row["bench_order"])
+                if row["role"] != "starting_xi"
+            ))
+        else:
+            free_hit_lines.append("This report predates the Free Hit squad output. Use a fresh report for the temporary lineup.")
+        free_hit_lines.append("Use the fallback below only if you skip Free Hit.")
+    wildcard = active_chip
     wildcard_lines = []
     if wildcard.get("chip") == "wildcard" and wildcard.get("gameweek") == gameweek:
         valuation = wildcard.get("valuation_gameweeks") or []
@@ -129,6 +162,9 @@ def _render_advice_email(
             wildcard_lines.append("This report does not include the 15-player Wildcard target; do not treat it as a complete Wildcard plan.")
         wildcard_lines.append("Five-week forecasts and chip reserve values are estimates; reassess before activation.")
     chip_period = chip_advice.get("chip_period") or {}
+    transfer_heading = "Ordinary-transfer fallback" if wildcard_lines or free_hit_active else "Transfers"
+    ordinary_prefix = "Fallback " if free_hit_active else ""
+    headline_label = "Fallback advice" if free_hit_active else "Primary advice"
     chip_period_text = (
         f"Active chip set: GW{chip_period.get('start_gameweek')}-"
         f"GW{chip_period.get('end_gameweek')} (expires at the GW"
@@ -182,19 +218,20 @@ def _render_advice_email(
         str(summary),
         "",
         f"Deadline: {advice.get('deadline_time_local')}",
-        f"Primary advice: {recommendation.get('headline')}",
+        *(["Free Hit plan for this deadline", *free_hit_lines, ""] if free_hit_active else []),
+        f"{headline_label}: {recommendation.get('headline')}",
         f"Transfer hit: {recommendation.get('hit_cost_points', 0):g} points",
         f"Projected bank after moves: £{recommendation.get('bank_after_millions', 0):.1f}m",
         "",
-        "Ordinary-transfer fallback:" if wildcard_lines else "Transfers:",
+        f"{transfer_heading}:",
         *transfer_lines,
         "",
         *points_lines,
         "",
-        f"Starting XI: {', '.join(str(row.get('player_name')) for row in starters)}",
-        f"Captain: {captain}",
-        f"Vice-captain: {vice}",
-        f"Bench order: {', '.join(str(row.get('player_name')) for row in bench)}",
+        f"{ordinary_prefix}Starting XI: {', '.join(str(row.get('player_name')) for row in starters)}",
+        f"{ordinary_prefix}Captain: {captain}",
+        f"{ordinary_prefix}Vice-captain: {vice}",
+        f"{ordinary_prefix}Bench order: {', '.join(str(row.get('player_name')) for row in bench)}",
         f"Chip advice: {chip_advice.get('recommendation') or 'No chip recommendation available'}",
         *wildcard_lines,
         chip_period_text,
@@ -218,6 +255,11 @@ def _render_advice_email(
 
     def escaped(value: Any) -> str:
         return html.escape(str(value))
+
+    free_hit_html = ""
+    if free_hit_active:
+        free_hit_html = '<h2 style="font-size:18px">Free Hit plan for this deadline</h2>'
+        free_hit_html += "".join(f"<p>{escaped(line)}</p>" for line in free_hit_lines)
 
     transfers_html = "".join(
         f"<li>{escaped(outgoing.get('player_name'))} → {escaped(incoming.get('player_name'))}</li>"
@@ -243,15 +285,16 @@ def _render_advice_email(
   <body style="font-family:Arial,sans-serif;line-height:1.5;color:#17202a">
     <h1 style="font-size:22px">FPL GW{escaped(gameweek)} recommendations</h1>
     <p style="padding:12px;background:#e8f4fd"><strong>{escaped(summary_label)}:</strong> {escaped(summary)}</p>
-    <p><strong>Deadline:</strong> {escaped(advice.get('deadline_time_local'))}<br>
-       <strong>Primary advice:</strong> {escaped(recommendation.get('headline'))}<br>
+    <p><strong>Deadline:</strong> {escaped(advice.get('deadline_time_local'))}</p>
+    {free_hit_html}
+    <p><strong>{headline_label}:</strong> {escaped(recommendation.get('headline'))}<br>
        <strong>Transfer hit:</strong> {escaped(recommendation.get('hit_cost_points', 0))} points<br>
        <strong>Projected bank:</strong> £{escaped(f"{recommendation.get('bank_after_millions', 0):.1f}")}m</p>
-    <h2 style="font-size:18px">{'Ordinary-transfer fallback' if wildcard_lines else 'Transfers'}</h2><ul>{transfers_html}</ul>
+    <h2 style="font-size:18px">{transfer_heading}</h2><ul>{transfers_html}</ul>
     <h2 style="font-size:18px">What could these moves gain?</h2>{points_html}
-    <h2 style="font-size:18px">Starting XI</h2><ul>{starters_html}</ul>
-    <p><strong>Captain:</strong> {escaped(captain)}<br><strong>Vice-captain:</strong> {escaped(vice)}</p>
-    <h2 style="font-size:18px">Bench order</h2><ol>{bench_html}</ol>
+    <h2 style="font-size:18px">{ordinary_prefix}Starting XI</h2><ul>{starters_html}</ul>
+    <p><strong>{ordinary_prefix}Captain:</strong> {escaped(captain)}<br><strong>{ordinary_prefix}Vice-captain:</strong> {escaped(vice)}</p>
+    <h2 style="font-size:18px">{ordinary_prefix}Bench order</h2><ol>{bench_html}</ol>
     <p><strong>Chip advice:</strong> {escaped(chip_advice.get('recommendation') or 'No chip recommendation available')}<br>
        <strong>{escaped(chip_period_text)}</strong><br>
        Tentative schedule: {escaped(chip_schedule_text)}</p>
