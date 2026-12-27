@@ -32,6 +32,8 @@ WILDCARD_MIN_SQUAD_CHANGES = 4
 WILDCARD_REACHABILITY_WEEKS = 3
 CHIP_MAX_CANDIDATES_PER_POSITION = 15
 BENCH_WEIGHTS = (0.15, 0.05, 0.02)
+BENCH_BOOST_LOW_POINTS = 0.75
+BENCH_BOOST_EXTRA_FREE_TRANSFER_VALUE = 0.75
 CHIP_NAME_MAP = {
     "wildcard": "wildcard",
     "freehit": "free_hit",
@@ -292,6 +294,45 @@ def _chip_squad_rows(squad: pd.DataFrame) -> list[dict]:
     ]
 
 
+def _bench_boost_transfer_plan(
+    pool: pd.DataFrame, week_rows: pd.DataFrame, ordinary_week: dict,
+    transfer_state: tuple[set[int], dict[int, int], int, int], time_limit: float,
+) -> dict | None:
+    current, prices, bank, free_transfers = transfer_state
+    owned = pool[pool["element"].isin(current)]
+    weak = set(owned.loc[owned["expected_points"].le(BENCH_BOOST_LOW_POINTS), "element"])
+    if not weak or not free_transfers:
+        return None
+    positions = set(owned.loc[owned["element"].isin(weak), "element_type"])
+    pool = pool[pool["element"].isin(current) | pool["element_type"].isin(positions)]
+    try:
+        squad, report = plan(
+            pool, current, prices, bank, free_transfers,
+            terminal_free_transfer_value=0.50, opponent_conflict_penalty=0.0,
+            time_limit=time_limit, bench_boost=True, allowed_transfers_out=weak,
+        )
+    except RuntimeError as exc:
+        print(f"Bench Boost transfer comparison unavailable: {exc}")
+        return None
+    week = report["weeks"][0]
+    ordinary_points = _planned_week_value(week_rows) - float(ordinary_week["hit_cost"])
+    ordinary_boost = _chip_week_values(week_rows)["bench_boost"]
+    boosted_points = _planned_week_value(squad) + _chip_week_values(squad)["bench_boost"]
+    gain = boosted_points - ordinary_points - ordinary_boost
+    extra_transfers = max(0, week["transfers_used"] - int(ordinary_week["transfers_used"]))
+    if gain <= BENCH_BOOST_EXTRA_FREE_TRANSFER_VALUE * extra_transfers:
+        return None
+    return {
+        "target_squad": _chip_squad_rows(squad),
+        "transfers_out": week["transfers_out"],
+        "transfers_in": week["transfers_in"],
+        "bank_after": week["bank_after"],
+        "solver_status": report["solver_status"],
+        "setup_gain": round(gain, 3),
+        "gross_gain": boosted_points - ordinary_points,
+    }
+
+
 def _allocate_chip_schedule(
     options: list[dict],
     available_chips: set[str],
@@ -362,6 +403,8 @@ def advise_chips(
     wildcard_min_squad_changes: int = WILDCARD_MIN_SQUAD_CHANGES,
     wildcard_reachability_weeks: int = WILDCARD_REACHABILITY_WEEKS,
     wildcard_horizon: int = 5,
+    bench_boost_transfer_state: tuple[set[int], dict[int, int], int, int] | None = None,
+    bench_boost_forecasts: pd.DataFrame | None = None,
 ) -> dict:
     """Estimate gains and jointly allocate chips against the no-chip plan."""
     available = set(CHIPS if available_chips is None else available_chips)
@@ -414,6 +457,14 @@ def advise_chips(
                     "gameweek": gameweek,
                     "gross_gain": gross,
                 })
+                if chip == "bench_boost" and gameweek == gameweeks[0] and bench_boost_transfer_state:
+                    pool = forecasts if bench_boost_forecasts is None else bench_boost_forecasts
+                    setup = _bench_boost_transfer_plan(
+                        pool[pool["gameweek"].eq(gameweek)], week_rows, week_reports[gameweek],
+                        bench_boost_transfer_state, time_limit,
+                    )
+                    if setup:
+                        options[-1].update(setup)
 
         if "free_hit" in available:
             pool = forecasts[forecasts["gameweek"].eq(gameweek)].copy()
@@ -739,7 +790,8 @@ def advise_chips(
         "best_by_chip": best_by_chip,
         "options": options,
         "method_note": (
-            "Triple Captain and Bench Boost use the planned lineup. Free Hit compares "
+            "Triple Captain and future Bench Boost slots use the planned lineup. A current "
+            "Bench Boost can use free transfers to replace low-projection players. Free Hit compares "
             "with the best one-week squad. Wildcard compares with the best persistent "
             "squad over the next five Gameweeks. Chips are jointly assigned so only one "
             "is used per Gameweek, and later chip gains are recalculated against the "
@@ -769,10 +821,14 @@ def plan(
     opponent_pairs: dict[int, set[tuple[int, int]]] | None = None,
     terminal_free_transfer_value: float = 0.50,
     time_limit: float = 60.0,
+    bench_boost: bool = False,
+    allowed_transfers_out: set[int] | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     if not 1 <= free_transfers <= max_free_transfers:
         raise ValueError(f"Free transfers must be between 1 and {max_free_transfers}")
     gameweeks = [int(value) for value in sorted(forecasts["gameweek"].unique())]
+    if bench_boost and len(gameweeks) != 1:
+        raise ValueError("Bench Boost transfer planning requires exactly one gameweek")
     players = forecasts.drop_duplicates("element").set_index("element")
     elements = sorted(players.index.astype(int))
     points = forecasts.set_index(["gameweek", "element"])["expected_points"].to_dict()
@@ -800,6 +856,8 @@ def plan(
     for t, gameweek in enumerate(gameweeks):
         for element in elements:
             previous = int(element in current) if t == 0 else own[element, t - 1]
+            if allowed_transfers_out is not None and element not in allowed_transfers_out:
+                model.add(transfer_out[element, t] == 0)
             model.add(own[element, t] == previous + transfer_in[element, t] - transfer_out[element, t])
             model.add(transfer_in[element, t] + transfer_out[element, t] <= 1)
             if t == 0:
@@ -821,6 +879,8 @@ def plan(
         model.add(transfers[t] == sum(transfer_in[element, t] for element in elements))
         model.add(transfers[t] == sum(transfer_out[element, t] for element in elements))
         model.add(paid[t] >= transfers[t] - free_before[t])
+        if bench_boost:
+            model.add(paid[t] == 0)
         remaining = model.new_int_var(0, max_free_transfers, f"free_remaining_{t}")
         model.add_max_equality(remaining, [free_before[t] - transfers[t], 0])
         model.add_min_equality(free_after[t], [remaining + 1, max_free_transfers])
@@ -851,7 +911,8 @@ def plan(
             model.add(sum(own[e, t] for e in elements if clubs[e] == club) <= 3)
 
     scale = 10000
-    bench_probabilities = (0.15, 0.05, 0.02)
+    bench_probabilities = (1.0, 1.0, 1.0) if bench_boost else BENCH_WEIGHTS
+    bench_gk_probability = 1.0 if bench_boost else 0.05
     opponent_pairs = opponent_pairs or {}
     conflict_vars: dict[tuple[int, int, int], cp_model.IntVar] = {}
     objective_terms = []
@@ -861,7 +922,7 @@ def plan(
             units = int(round(float(points[gameweek, element]) * scale * week_weight))
             objective_terms.extend([units * start[element, t], units * captain[element, t]])
             objective_terms.append(int(round(units * 0.05)) * vice[element, t])
-            objective_terms.append(int(round(units * 0.05)) * bench_gk[element, t])
+            objective_terms.append(int(round(units * bench_gk_probability)) * bench_gk[element, t])
             for slot, probability in enumerate(bench_probabilities):
                 objective_terms.append(int(round(units * probability)) * bench[element, t, slot])
         objective_terms.append(-int(round(hit_cost * scale * week_weight)) * paid[t])
@@ -1134,6 +1195,8 @@ def main() -> None:
         period_start_gameweek=chip_period["start_gameweek"],
         period_end_gameweek=chip_period["end_gameweek"],
         uncertainty_discount=args.chip_uncertainty_discount,
+        bench_boost_transfer_state=(current, selling_prices, bank, args.free_transfers),
+        bench_boost_forecasts=chip_raw,
     )
     report.update({
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
