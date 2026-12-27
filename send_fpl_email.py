@@ -103,19 +103,31 @@ def _render_advice_email(
     chip_advice = recommendation.get("chip_advice", {})
     active_chip = chip_advice.get("recommended") or {}
     free_hit_active = active_chip.get("chip") == "free_hit" and active_chip.get("gameweek") == gameweek
-    free_hit_lines = []
-    if free_hit_active:
-        summary = "Free Hit is recommended for this deadline. The temporary plan and ordinary-transfer fallback are below."
+    boost_setup = active_chip.get("chip") == "bench_boost" and active_chip.get("gameweek") == gameweek and "setup_gain" in active_chip
+    chip_lines = []
+    chip_label = "Free Hit" if free_hit_active else "Bench Boost"
+    if free_hit_active or boost_setup:
+        summary = f"{chip_label} is recommended for this deadline. The chip plan and ordinary-transfer fallback are below."
         summary_label = "Summary"
-        free_hit_lines.append(
+        chip_lines.append(
             f"Projected gain versus the ordinary-transfer plan: {float(active_chip['gross_gain']):+.1f} points."
         )
+        if boost_setup:
+            chip_lines.append(f"Bench Boost setup adds {active_chip['setup_gain']:+.1f} points versus boosting the ordinary lineup.")
+            chip_lines.append("Use these permanent moves for Bench Boost. The setup uses free transfers only.")
+            outgoing = active_chip.get("transfers_out", [])
+            incoming = active_chip.get("transfers_in", [])
+            if incoming:
+                chip_lines.append("Bench Boost transfers out: " + ", ".join(row["player_name"] for row in outgoing))
+                chip_lines.append("Bench Boost transfers in: " + ", ".join(row["player_name"] for row in incoming))
+            else:
+                chip_lines.append("Keep the current squad for Bench Boost.")
         target = active_chip.get("target_squad") or []
         if target:
             outgoing = active_chip.get("temporary_transfers_out", [])
             incoming = active_chip.get("temporary_transfers_in", [])
             if outgoing and incoming:
-                free_hit_lines.extend([
+                chip_lines.extend([
                     f"Temporary transfers out ({len(outgoing)}): {', '.join(outgoing)}",
                     f"Temporary transfers in ({len(incoming)}): {', '.join(incoming)}",
                 ])
@@ -123,17 +135,17 @@ def _render_advice_email(
                 armband = " (C)" if row.get("is_captain") else " (VC)" if row.get("is_vice_captain") else ""
                 return row["player_name"] + armband
 
-            free_hit_lines.append("Free Hit starting XI: " + ", ".join(
+            chip_lines.append(f"{chip_label} starting XI: " + ", ".join(
                 player_label(row) for row in target if row["role"] == "starting_xi"
             ))
-            free_hit_lines.append("Free Hit bench order: " + ", ".join(
+            chip_lines.append(f"{chip_label} bench order: " + ", ".join(
                 player_label(row)
                 for row in sorted(target, key=lambda row: row["bench_order"])
                 if row["role"] != "starting_xi"
             ))
         else:
-            free_hit_lines.append("This report predates the Free Hit squad output. Use a fresh report for the temporary lineup.")
-        free_hit_lines.append("Use the fallback below only if you skip Free Hit.")
+            chip_lines.append("This report predates the Free Hit squad output. Use a fresh report for the temporary lineup.")
+        chip_lines.append(f"Use the fallback below only if you skip {chip_label}.")
     wildcard = active_chip
     wildcard_lines = []
     if wildcard.get("chip") == "wildcard" and wildcard.get("gameweek") == gameweek:
@@ -162,9 +174,9 @@ def _render_advice_email(
             wildcard_lines.append("This report does not include the 15-player Wildcard target; do not treat it as a complete Wildcard plan.")
         wildcard_lines.append("Five-week forecasts and chip reserve values are estimates; reassess before activation.")
     chip_period = chip_advice.get("chip_period") or {}
-    transfer_heading = "Ordinary-transfer fallback" if wildcard_lines or free_hit_active else "Transfers"
-    ordinary_prefix = "Fallback " if free_hit_active else ""
-    headline_label = "Fallback advice" if free_hit_active else "Primary advice"
+    transfer_heading = "Ordinary-transfer fallback" if wildcard_lines or chip_lines else "Transfers"
+    ordinary_prefix = "Fallback " if chip_lines else ""
+    headline_label = "Fallback advice" if chip_lines else "Primary advice"
     chip_period_text = (
         f"Active chip set: GW{chip_period.get('start_gameweek')}-"
         f"GW{chip_period.get('end_gameweek')} (expires at the GW"
@@ -218,7 +230,7 @@ def _render_advice_email(
         str(summary),
         "",
         f"Deadline: {advice.get('deadline_time_local')}",
-        *(["Free Hit plan for this deadline", *free_hit_lines, ""] if free_hit_active else []),
+        *([f"{chip_label} plan for this deadline", *chip_lines, ""] if chip_lines else []),
         f"{headline_label}: {recommendation.get('headline')}",
         f"Transfer hit: {recommendation.get('hit_cost_points', 0):g} points",
         f"Projected bank after moves: £{recommendation.get('bank_after_millions', 0):.1f}m",
@@ -256,10 +268,10 @@ def _render_advice_email(
     def escaped(value: Any) -> str:
         return html.escape(str(value))
 
-    free_hit_html = ""
-    if free_hit_active:
-        free_hit_html = '<h2 style="font-size:18px">Free Hit plan for this deadline</h2>'
-        free_hit_html += "".join(f"<p>{escaped(line)}</p>" for line in free_hit_lines)
+    chip_html = ""
+    if chip_lines:
+        chip_html = f'<h2 style="font-size:18px">{chip_label} plan for this deadline</h2>'
+        chip_html += "".join(f"<p>{escaped(line)}</p>" for line in chip_lines)
 
     transfers_html = "".join(
         f"<li>{escaped(outgoing.get('player_name'))} → {escaped(incoming.get('player_name'))}</li>"
@@ -286,7 +298,7 @@ def _render_advice_email(
     <h1 style="font-size:22px">FPL GW{escaped(gameweek)} recommendations</h1>
     <p style="padding:12px;background:#e8f4fd"><strong>{escaped(summary_label)}:</strong> {escaped(summary)}</p>
     <p><strong>Deadline:</strong> {escaped(advice.get('deadline_time_local'))}</p>
-    {free_hit_html}
+    {chip_html}
     <p><strong>{headline_label}:</strong> {escaped(recommendation.get('headline'))}<br>
        <strong>Transfer hit:</strong> {escaped(recommendation.get('hit_cost_points', 0))} points<br>
        <strong>Projected bank:</strong> £{escaped(f"{recommendation.get('bank_after_millions', 0):.1f}")}m</p>

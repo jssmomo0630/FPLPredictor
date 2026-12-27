@@ -239,6 +239,16 @@ def build_status(
     }
 
 
+def fetch_persistent_picks(entry_id: int, gameweek: int) -> tuple[int, dict[str, Any]]:
+    """Find the most recent published squad that survives the deadline."""
+    while gameweek >= 1:
+        picks = fetch_json(f"entry/{entry_id}/event/{gameweek}/picks/")
+        if picks.get("active_chip") != "freehit":
+            return gameweek, picks
+        gameweek -= 1
+    raise ValueError("Unable to find the permanent squad before Free Hit")
+
+
 def main() -> None:
     env_entry_id = os.environ.get("FPL_ENTRY_ID")
     parser = argparse.ArgumentParser(description="Check FPL status without changing an FPL team")
@@ -253,9 +263,9 @@ def main() -> None:
         bootstrap = fetch_json("bootstrap-static/")
         resolved = resolve_gameweeks(bootstrap.get("events", []), datetime.now(timezone.utc))
         squad_event = resolved["latest_published"]
-        picks_payload = (
-            fetch_json(f"entry/{args.entry_id}/event/{squad_event['id']}/picks/")
-            if squad_event else None
+        squad_event_id, picks_payload = (
+            fetch_persistent_picks(args.entry_id, int(squad_event["id"]))
+            if squad_event else (None, None)
         )
     except urllib.error.HTTPError as error:
         raise SystemExit(f"FPL API request failed with HTTP {error.code}") from error
@@ -271,7 +281,7 @@ def main() -> None:
         bootstrap,
         picks_payload,
         args.entry_id,
-        int(squad_event["id"]) if squad_event else None,
+        squad_event_id,
         datetime.now(timezone.utc),
         args.timezone,
         history_payload,

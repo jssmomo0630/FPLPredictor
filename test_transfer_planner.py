@@ -11,6 +11,7 @@ import pandas as pd
 
 from plan_transfers import (
     _allocate_chip_schedule,
+    _bench_boost_transfer_plan,
     _chip_week_values,
     _planned_week_value,
     _wildcard_reachability,
@@ -25,6 +26,23 @@ from plan_transfers import (
 
 
 class TransferPlannerTests(unittest.TestCase):
+    def test_bench_boost_uses_free_transfer_on_affordable_playing_keeper(self):
+        positions = [1, 1, *([2] * 5), *([3] * 5), *([4] * 3), 1, 1]
+        points = {1: 6.0, 2: 0.05, 16: 4.0, 17: 5.0}
+        pool = pd.DataFrame([
+            {"gameweek": 19, "element": i, "player_name": f"P{i}",
+             "element_type": position, "team_id": i, "price": 55 if i == 17 else 50,
+             "expected_points": points.get(i, 3.0)}
+            for i, position in enumerate(positions, 1)
+        ])
+        current = set(range(1, 16))
+        ordinary, report = plan(pool[pool["element"].isin(current)], current, {}, 0, 1)
+        setup = _bench_boost_transfer_plan(pool, ordinary, report["weeks"][0], (current, {}, 0, 1), 3)
+        self.assertEqual([row["element"] for row in setup["transfers_out"]], [2])
+        self.assertEqual([row["element"] for row in setup["transfers_in"]], [16])
+        self.assertAlmostEqual(setup["setup_gain"], 3.95)
+        self.assertIsNone(_bench_boost_transfer_plan(pool, ordinary, report["weeks"][0], (current, {}, 0, 0), 3))
+
     def test_points_comparison_uses_fixed_squad_and_subtracts_hits(self):
         positions = [1, 1, *([2] * 5), *([3] * 5), *([4] * 3)]
         forecasts = pd.DataFrame([

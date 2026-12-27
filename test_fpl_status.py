@@ -2,11 +2,21 @@
 
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
-from check_fpl_status import build_status, infer_free_transfers
+from check_fpl_status import build_status, fetch_persistent_picks, infer_free_transfers
 
 
 NOW = datetime(2026, 9, 5, 12, 0, tzinfo=timezone.utc)
+
+
+class PersistentPicksTests(unittest.TestCase):
+    @patch("check_fpl_status.fetch_json")
+    def test_uses_permanent_picks_after_free_hit(self, fetch):
+        restored = {"active_chip": None, "picks": [{"element": 1}]}
+        fetch.side_effect = [{"active_chip": "freehit", "picks": [{"element": 2}]}, restored]
+        self.assertEqual(fetch_persistent_picks(123, 18), (17, restored))
+        self.assertEqual(fetch.call_args.args, ("entry/123/event/17/picks/",))
 
 
 def bootstrap(deadline_hours: float | None, flagged: bool = True) -> dict:

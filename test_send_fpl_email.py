@@ -167,6 +167,23 @@ class EmailRenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "read_only"):
             emailer.render_email({"read_only": False})
 
+    def test_bench_boost_setup_labels_permanent_changes_and_fallback(self):
+        from build_fpl_advice import build_advice
+        from test_fpl_advice import sample_inputs
+
+        status, plan, rows = sample_inputs()
+        plan["chip_advice"]["recommended"] = {
+            "chip": "bench_boost", "gameweek": 4, "gross_gain": 10.0, "setup_gain": 3.5,
+            "transfers_out": [{"player_name": "Dúbravka"}],
+            "transfers_in": [{"player_name": "Playing keeper"}],
+            "target_squad": [{"player_name": "Playing keeper", "role": "bench_gk", "bench_order": 4}],
+        }
+        _, plain, html = emailer.render_email(status, build_advice(status, plan, rows))
+        self.assertIn("Bench Boost transfers out: Dúbravka", plain)
+        self.assertIn("Bench Boost transfers in: Playing keeper", html)
+        self.assertIn("Bench Boost setup adds +3.5 points", plain)
+        self.assertIn("Ordinary-transfer fallback", plain)
+
     def test_builds_multipart_message(self):
         subject, text_body, html_body = emailer.render_email(sample_status())
         message = emailer.build_message(subject, text_body, html_body, "sender@example.com", ["to@example.com"])

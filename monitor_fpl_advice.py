@@ -59,7 +59,7 @@ def recommendation_snapshot(advice: dict[str, Any]) -> dict[str, Any]:
             "chip": value.get("chip"),
             "gameweek": value.get("gameweek"),
         }
-        if value.get("chip") == "free_hit" and value.get("gameweek") == advice.get("target_gameweek"):
+        if value.get("chip") in {"free_hit", "bench_boost"} and value.get("gameweek") == advice.get("target_gameweek"):
             target = value.get("target_squad")
             if target:
                 slot["target_squad"] = sorted(
