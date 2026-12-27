@@ -93,6 +93,24 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(changed["recommendation_changed"])
         self.assertFalse(changed["should_email"])
 
+    def test_active_free_hit_lineup_changes_trigger_an_update(self):
+        outgoing = advice()
+        chip = {
+            "chip": "free_hit", "gameweek": 4, "gross_gain": 1.7,
+            "target_squad": [
+                {"element": 20, "role": "starting_xi", "bench_order": 0,
+                 "is_captain": True, "is_vice_captain": False},
+            ],
+        }
+        outgoing["recommendation"]["chip_advice"].update(recommended=chip, next_planned=chip)
+        _, saved = compare_and_update(status(), outgoing, {})
+        chip["gross_gain"] = 1.8
+        unchanged, _ = compare_and_update(status(), outgoing, saved)
+        self.assertFalse(unchanged["should_email"])
+        chip["target_squad"][0]["element"] = 21
+        changed, _ = compare_and_update(status(), outgoing, saved)
+        self.assertTrue(changed["should_email"])
+
 
 if __name__ == "__main__":
     unittest.main()

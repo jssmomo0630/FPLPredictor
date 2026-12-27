@@ -55,10 +55,19 @@ def recommendation_snapshot(advice: dict[str, Any]) -> dict[str, Any]:
     def chip_slot(value: Any) -> dict[str, Any] | None:
         if not isinstance(value, dict):
             return None
-        return {
+        slot = {
             "chip": value.get("chip"),
             "gameweek": value.get("gameweek"),
         }
+        if value.get("chip") == "free_hit" and value.get("gameweek") == advice.get("target_gameweek"):
+            target = value.get("target_squad")
+            if target:
+                slot["target_squad"] = sorted(
+                    (int(row["element"]), row["role"], int(row["bench_order"]),
+                     bool(row["is_captain"]), bool(row["is_vice_captain"]))
+                    for row in target
+                )
+        return slot
 
     return {
         "target_gameweek": advice.get("target_gameweek"),

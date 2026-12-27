@@ -131,6 +131,38 @@ class EmailRenderTests(unittest.TestCase):
         self.assertIn('ordinary-transfer fallback', plain)
         self.assertIn('Haaland (C)', html)
 
+    def test_free_hit_email_shows_temporary_squad_before_ordinary_fallback(self):
+        from build_fpl_advice import build_advice
+        from test_fpl_advice import sample_inputs
+
+        status, plan, rows = sample_inputs()
+        chip = {
+            "chip": "free_hit", "gameweek": 4, "gross_gain": 1.697,
+            "temporary_transfers_out": ["Old"],
+            "temporary_transfers_in": ["Temp & Co"],
+            "target_squad": [
+                {"player_name": "Temp & Co", "role": "starting_xi", "bench_order": 0, "is_captain": True},
+                {"player_name": "Backup", "role": "bench_gk", "bench_order": 4},
+                {"player_name": "First sub", "role": "bench", "bench_order": 1},
+            ],
+        }
+        plan["chip_advice"].update(recommendation="Use free_hit in GW4", recommended=chip)
+        advice = build_advice(status, plan, rows)
+        _, plain, html = emailer.render_email(status, advice, {"summary": "Make ordinary transfer"})
+        self.assertIn("+1.7 points", plain)
+        self.assertIn("Temporary transfers in (1): Temp & Co", plain)
+        self.assertIn("Free Hit starting XI: Temp &amp; Co (C)", html)
+        self.assertIn("Free Hit bench order: First sub, Backup", plain)
+        self.assertLess(plain.index("Free Hit plan for this deadline"), plain.index("Old → New"))
+        self.assertIn("Ordinary-transfer fallback", html)
+        self.assertIn("Fallback Starting XI", html)
+        self.assertNotIn("Make ordinary transfer", plain)
+
+        del chip["target_squad"]
+        _, plain, _ = emailer.render_email(status, build_advice(status, plan, rows))
+        self.assertIn("Use a fresh report for the temporary lineup", plain)
+        self.assertIn("Ordinary-transfer fallback", plain)
+
     def test_rejects_payload_without_read_only_marker(self):
         with self.assertRaisesRegex(ValueError, "read_only"):
             emailer.render_email({"read_only": False})
