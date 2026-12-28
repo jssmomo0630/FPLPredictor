@@ -1,0 +1,28 @@
+name: Cache historical FPL data
+description: Share pinned Vaastav CSVs between forecast jobs
+runs:
+  using: composite
+  steps:
+    - name: Restore historical CSVs
+      id: history
+      uses: actions/cache/restore@v5
+      with:
+        path: |
+          data/*/vaastav/players_raw.csv
+          data/*/vaastav/merged_gw.csv
+        # The config contains both the pinned revision and the season list.
+        key: fpl-historical-v1-${{ hashFiles('fpl_pipeline_config.py') }}
+
+    - name: Download and validate missing historical CSVs
+      if: steps.history.outputs.cache-hit != 'true'
+      shell: bash
+      run: python download_history_data.py --skip-existing --no-summary
+
+    - name: Save historical CSVs
+      if: steps.history.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v5
+      with:
+        path: |
+          data/*/vaastav/players_raw.csv
+          data/*/vaastav/merged_gw.csv
+        key: ${{ steps.history.outputs.cache-primary-key }}

@@ -23,7 +23,9 @@ import csv
 import json
 import shutil
 import sys
-from datetime import datetime
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -33,6 +35,8 @@ from fpl_pipeline_config import HISTORICAL_SEASONS, VAASTAV_REF
 
 DEFAULT_SEASONS = list(HISTORICAL_SEASONS)
 BASE_URL = "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/{ref}/data"
+RETRY_DELAYS = (2, 4, 8)
+MAX_RETRY_DELAY = 30
 
 
 def _validate_csv(path: Path, required: set[str], any_of: set[str] | None = None) -> None:
@@ -43,6 +47,20 @@ def _validate_csv(path: Path, required: set[str], any_of: set[str] | None = None
         raise ValueError(f"{path.name} is missing required columns: {sorted(missing)}")
     if any_of and not columns.intersection(any_of):
         raise ValueError(f"{path.name} requires one of these columns: {sorted(any_of)}")
+
+
+def _retry_delay(retry_after: str, backoff: int) -> float:
+    if retry_after.isdecimal():
+        seconds = int(retry_after)
+    else:
+        try:
+            retry_at = parsedate_to_datetime(retry_after)
+            if retry_at.tzinfo is None:
+                retry_at = retry_at.replace(tzinfo=timezone.utc)
+            seconds = (retry_at - datetime.now(timezone.utc)).total_seconds()
+        except (ValueError, OverflowError):
+            seconds = 0
+    return min(MAX_RETRY_DELAY, max(backoff, seconds))
 
 
 def download_file(
@@ -60,7 +78,14 @@ def download_file(
         return True
     temporary = out_path.with_suffix(out_path.suffix + ".tmp")
     try:
-        r = requests.get(url, timeout=timeout)
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            r = requests.get(url, timeout=timeout)
+            if r.status_code not in {429, 503} or attempt == len(RETRY_DELAYS):
+                break
+            delay = _retry_delay(r.headers.get("Retry-After", ""), RETRY_DELAYS[attempt])
+            print(f"  RETRY {out_path.name}: HTTP {r.status_code}, waiting {delay:.0f}s", flush=True)
+            r.close()
+            time.sleep(delay)
         r.raise_for_status()
         with temporary.open("wb") as f:
             f.write(r.content)
