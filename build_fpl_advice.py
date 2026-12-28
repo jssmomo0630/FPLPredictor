@@ -131,6 +131,7 @@ def build_advice(
                 "recommended": chip_advice.get("recommended"),
                 "next_planned": chip_advice.get("next_planned"),
                 "tentative_schedule": chip_advice.get("tentative_schedule", []),
+                "free_hit_bench_boost_comparison": chip_advice.get("free_hit_bench_boost_comparison", []),
                 "unscheduled_chips": chip_advice.get("unscheduled_chips", []),
                 "chip_period": chip_advice.get("chip_period"),
                 "expiry_aware_reserves": chip_advice.get("expiry_aware_reserves", False),

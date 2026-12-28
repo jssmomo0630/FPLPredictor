@@ -43,6 +43,34 @@ class TransferPlannerTests(unittest.TestCase):
         self.assertAlmostEqual(setup["setup_gain"], 3.95)
         self.assertIsNone(_bench_boost_transfer_plan(pool, ordinary, report["weeks"][0], (current, {}, 0, 0), 3))
 
+    def test_final_chip_orders_replay_the_permanent_squad_and_transfer_balance(self):
+        positions = [1, 1, *([2] * 5), *([3] * 5), *([4] * 3), 1, 2]
+        points = {1: 6.0, 2: 0.0, 3: 0.0, 16: 4.0, 17: 5.0}
+        forecasts = pd.DataFrame([
+            {"gameweek": gw, "element": i, "player_name": f"P{i}",
+             "element_type": position, "team_id": i, "price": 50,
+             "expected_points": points.get(i, 3.0)}
+            for gw in (18, 19) for i, position in enumerate(positions, 1)
+        ])
+        current, bank = set(range(1, 16)), 0
+        ordinary, report = plan(forecasts, current, {}, bank, 1, time_limit=5)
+        advice = advise_chips(
+            forecasts, ordinary, report, available_chips={"free_hit", "bench_boost"},
+            period_start_gameweek=1, period_end_gameweek=19,
+            bench_boost_transfer_state=(current, {}, bank, 1),
+        )
+        free_hit_first, boost_first, two_transfer_case = advice["free_hit_bench_boost_comparison"]
+        self.assertEqual(free_hit_first["schedule"][0]["free_transfers_after"], 1)
+        self.assertEqual({row["element"] for row in free_hit_first["schedule"][0]["target_squad"]} - current, {16, 17})
+        boost_second = free_hit_first["schedule"][1]
+        self.assertEqual(boost_second["free_transfers_before"], 1)
+        self.assertEqual(len(boost_second["transfers_in"]), 1)
+        self.assertEqual(boost_first["schedule"][1]["chip"], "free_hit")
+        self.assertTrue(two_transfer_case["hypothetical"])
+        self.assertEqual(len(two_transfer_case["schedule"][1]["transfers_in"]), 2)
+        self.assertGreater(two_transfer_case["projected_points"], free_hit_first["projected_points"])
+        self.assertEqual(len(advice["tentative_schedule"]), 2)
+
     def test_points_comparison_uses_fixed_squad_and_subtracts_hits(self):
         positions = [1, 1, *([2] * 5), *([3] * 5), *([4] * 3)]
         forecasts = pd.DataFrame([
