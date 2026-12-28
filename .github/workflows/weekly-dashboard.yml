@@ -16,6 +16,9 @@ on:
     branches: [master]
     paths:
       - .github/workflows/weekly-dashboard.yml
+      - .github/actions/cache-historical-data/action.yml
+      - download_history_data.py
+      - fpl_pipeline_config.py
       - weekly_recommendations.py
       - check_weekly_dashboard.py
       - build_weekly_dashboard.py
@@ -29,6 +32,10 @@ on:
   pull_request:
     paths:
       - .github/workflows/weekly-dashboard.yml
+      - .github/actions/cache-historical-data/action.yml
+      - download_history_data.py
+      - fpl_pipeline_config.py
+      - test_data_bootstrap.py
       - weekly_recommendations.py
       - check_weekly_dashboard.py
       - build_weekly_dashboard.py
@@ -81,7 +88,7 @@ jobs:
       - name: Test weekly forecasting and publishing
         run: >-
           python -m unittest test_weekly_recommendations.py
-          test_weekly_dashboard.py test_weekly_dashboard_gate.py
+          test_weekly_dashboard.py test_weekly_dashboard_gate.py test_data_bootstrap.py
 
   publish:
     if: >-
@@ -128,6 +135,12 @@ jobs:
         env:
           PIP_DISABLE_PIP_VERSION_CHECK: "1"
         run: python -m pip install --requirement requirements-actions.txt
+
+      - name: Cache historical forecast inputs
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.generate_forecast) ||
+          (github.event_name == 'schedule' && needs.gate.outputs.should_generate == 'true')
+        uses: ./.github/actions/cache-historical-data
 
       - name: Generate immutable weekly forecast
         if: >-

@@ -44,6 +44,7 @@ on:
       - master
     paths:
       - .github/workflows/fpl-status-poc.yml
+      - .github/actions/cache-historical-data/action.yml
       - check_fpl_status.py
       - monitor_fpl_advice.py
       - test_fpl_status.py
@@ -144,6 +145,12 @@ jobs:
         run: >-
           python -m unittest test_pipeline_target.py test_minutes_risk.py
           test_blend_forecasts.py test_transfer_planner.py test_data_bootstrap.py
+
+      - name: Cache historical forecast inputs
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.run_advice) ||
+          (github.event_name == 'schedule' && steps.gate.outputs.should_run == 'true')
+        uses: ./.github/actions/cache-historical-data
 
       - name: Run forecast and transfer advice
         if: >-
