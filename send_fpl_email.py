@@ -146,6 +146,17 @@ def _render_advice_email(
         else:
             chip_lines.append("This report predates the Free Hit squad output. Use a fresh report for the temporary lineup.")
         chip_lines.append(f"Use the fallback below only if you skip {chip_label}.")
+        for case in chip_advice.get("free_hit_bench_boost_comparison", []):
+            if case.get("hypothetical"):
+                continue
+            first, second = case["schedule"]
+            first_chip = first["chip"].replace("_", " ").title()
+            second_chip = second["chip"].replace("_", " ").title()
+            chip_lines.append(
+                f"GW{first['gameweek']} {first_chip} → GW{second['gameweek']} {second_chip}: "
+                f"{case['projected_points']:.1f} projected points across both weeks "
+                f"({second['free_transfers_before']} free transfer(s) entering GW{second['gameweek']})."
+            )
     wildcard = active_chip
     wildcard_lines = []
     if wildcard.get("chip") == "wildcard" and wildcard.get("gameweek") == gameweek:

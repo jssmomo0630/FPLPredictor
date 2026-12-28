@@ -333,6 +333,66 @@ def _bench_boost_transfer_plan(
     }
 
 
+def _compare_final_free_hit_and_bench_boost(
+    forecasts: pd.DataFrame,
+    gameweeks: list[int],
+    transfer_state: tuple[set[int], dict[int, int], int, int],
+    max_free_transfers: int,
+    time_limit: float,
+) -> list[dict]:
+    """Replay both chip orders from the actual permanent squad and bank."""
+    current, selling_prices, bank, free_transfers = transfer_state
+    first, second = gameweeks
+    pools = {gw: forecasts[forecasts["gameweek"].eq(gw)] for gw in gameweeks}
+
+    def free_hit(gw, owned, prices, cash, free):
+        pool = pools[gw].copy()
+        # Retained players need not be bought back at market price. Express
+        # their cost as the sale proceeds we would give up by keeping them.
+        pool["price"] = [prices.get(element, price) if element in owned else price
+                         for element, price in zip(pool["element"], pool["price"])]
+        budget = cash + int(pool.loc[pool["element"].isin(owned), "price"].sum())
+        squad, result = _optimise_points_frame(pool, budget, time_limit)
+        return {"chip": "free_hit", "gameweek": gw, "target_squad": _chip_squad_rows(squad),
+                "projected_points": _planned_week_value(squad), "solver_status": result["solver_status"],
+                "free_transfers_before": free, "free_transfers_after": free}
+
+    def bench_boost(gw, free):
+        squad, report = plan(
+            pools[gw], current, selling_prices, bank, free, bench_boost=True,
+            opponent_conflict_penalty=0.0, transfer_friction=0.001,
+            terminal_free_transfer_value=0.0, time_limit=time_limit,
+        )
+        week = report["weeks"][0]
+        return {
+            "chip": "bench_boost", "gameweek": gw, "target_squad": _chip_squad_rows(squad),
+            "projected_points": _planned_week_value(squad) + _chip_week_values(squad)["bench_boost"],
+            "solver_status": report["solver_status"], "free_transfers_before": free,
+            "free_transfers_after": week["free_transfers_after_roll"], "bank_after": week["bank_after"],
+            "transfers_in": week["transfers_in"], "transfers_out": week["transfers_out"],
+        }
+
+    free_hit_first = free_hit(first, current, selling_prices, bank, free_transfers)
+    # Free Hit uses the newly granted transfer and preserves already banked ones.
+    boost_second = bench_boost(second, free_hit_first["free_transfers_after"])
+    boost_first = bench_boost(first, free_transfers)
+    after_boost = {row["element"] for row in boost_first["target_squad"]}
+    after_prices = {element: selling_prices[element] for element in after_boost & current
+                    if element in selling_prices}
+    after_prices.update({row["element"]: row["price"] for row in boost_first["transfers_in"]})
+    free_hit_second = free_hit(second, after_boost, after_prices, boost_first["bank_after"],
+                               boost_first["free_transfers_after"])
+    comparisons = [
+        {"schedule": [free_hit_first, boost_second], "hypothetical": False},
+        {"schedule": [boost_first, free_hit_second], "hypothetical": False},
+    ]
+    if free_transfers < min(2, max_free_transfers):
+        comparisons.append({
+            "schedule": [free_hit_first, bench_boost(second, 2)], "hypothetical": True,
+        })
+    return comparisons
+
+
 def _allocate_chip_schedule(
     options: list[dict],
     available_chips: set[str],
@@ -712,6 +772,33 @@ def advise_chips(
         schedule_candidates or [[]],
         key=lambda rows: sum(float(row["net_gain"]) for row in rows),
     )
+    order_comparison = []
+    if (reaches_expiry and len(gameweeks) == 2 and available == {"free_hit", "bench_boost"}
+            and bench_boost_transfer_state is not None):
+        try:
+            order_comparison = _compare_final_free_hit_and_bench_boost(
+                forecasts, gameweeks, bench_boost_transfer_state,
+                int(plan_report.get("max_free_transfers", 5)), max(10.0, time_limit),
+            )
+        except RuntimeError as exc:
+            print(f"Stateful Free Hit / Bench Boost comparison unavailable: {exc}")
+        for scenario in order_comparison:
+            rows = []
+            for row in scenario["schedule"]:
+                gw = row["gameweek"]
+                ordinary = baseline_values[gw] - float(week_reports[gw]["hit_cost"])
+                row = {**row, "gross_gain": row["projected_points"] - ordinary}
+                if row["chip"] == "bench_boost":
+                    ordinary_boost = _chip_week_values(plan_rows[plan_rows["gameweek"].eq(gw)])["bench_boost"]
+                    row["setup_gain"] = round(row["gross_gain"] - ordinary_boost, 3)
+                rows.append(decorate_option(row))
+            scenario["schedule"] = rows
+            scenario["projected_points"] = round(sum(row["projected_points"] for row in rows), 3)
+            scenario["weighted_gain"] = round(sum(row["net_gain"] for row in rows), 3)
+        if order_comparison:
+            best_order = max((case for case in order_comparison if not case["hypothetical"]),
+                             key=lambda case: case["weighted_gain"])
+            schedule = best_order["schedule"]
     options = sorted(
         baseline_options, key=lambda row: row["net_gain"], reverse=True
     )
@@ -785,6 +872,7 @@ def advise_chips(
         "recommended": recommended,
         "next_planned": next_planned,
         "tentative_schedule": schedule,
+        "free_hit_bench_boost_comparison": order_comparison,
         "unscheduled_chips": sorted(available.difference(scheduled_chips)),
         "recommendation": recommendation,
         "best_by_chip": best_by_chip,
@@ -795,7 +883,9 @@ def advise_chips(
             "with the best one-week squad. Wildcard compares with the best persistent "
             "squad over the next five Gameweeks. Chips are jointly assigned so only one "
             "is used per Gameweek, and later chip gains are recalculated against the "
-            "post-Wildcard squad. Wildcard is evaluated only for the current deadline "
+            "post-Wildcard squad. When Free Hit and Bench Boost are the two remaining chips "
+            "and there are two deadlines left, both orders use their own squad, bank and "
+            "free-transfer balances. Wildcard is evaluated only for the current deadline "
             "over the normal five-Gameweek transfer horizon; future Wildcards are "
             "re-evaluated using fresh data. Distant gains are uncertainty-discounted. Future "
             "option value decays gradually to zero at the chip-set expiry, and is "
